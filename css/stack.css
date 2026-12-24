@@ -1,11 +1,11 @@
 /* HOME PAGE: name, and the 3D stack of tiles that works as the menu */
 .hero {
-    --stack-height: clamp(570px, 100svh - 120px, 800px); /* the stack grows with the window */
+    --stack-height: clamp(570px, 100svh - 60px, 860px); /* the stack grows with the window */
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--stack-height) * 0.93));
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--stack-height) * 0.88));
     gap: 2.25rem;
     align-items: center;
-    min-height: calc(100svh - 66px);
+    min-height: 100svh;
     padding-block: 1.5rem;
 }
 
