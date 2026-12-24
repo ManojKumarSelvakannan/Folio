@@ -54,6 +54,13 @@ button {
     }
 }
 
+/* Badges glide between the home and certifications pages */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
     html {

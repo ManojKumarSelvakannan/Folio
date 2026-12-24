@@ -350,6 +350,51 @@ ul.bullets li {
     opacity: 0.75;
 }
 
+/* Certification badges (home page) */
+.cert-band {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1rem 0 1.5rem;
+}
+
+.cert-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 12px;
+}
+
+.cert-link img {
+    width: min(150px, 100%);
+    height: auto;
+    margin-bottom: 0.9rem;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cert-link:hover img {
+    transform: perspective(600px) translateY(-6px) rotateY(-22deg) rotateX(8deg);
+}
+
+.cert-link-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.cert-link-date {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.cert-more {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+}
+
 /* Project / skills / education text */
 .card-heading {
     color: var(--accent-blue);
@@ -430,9 +475,6 @@ ul.bullets li {
     .hero-section {
         grid-template-columns: minmax(0, 1fr);
     }
-}
-
-@media (max-width: 860px) {
     .js .menu-toggle {
         display: block;
         margin: 10px 0;
@@ -462,6 +504,13 @@ ul.bullets li {
     }
     .grid-card {
         padding: 1.25rem;
+    }
+    .cert-band {
+        gap: 0.75rem;
+    }
+    .cert-link-name {
+        font-size: 0.85rem;
+        line-height: 1.3;
     }
     .contact-item {
         padding: 1rem 0.75rem;
