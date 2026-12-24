@@ -1,10 +1,12 @@
 /* HOME PAGE: name, and the 3D stack of tiles that works as the menu */
 .hero {
+    --stack-height: clamp(570px, 100svh - 120px, 800px); /* the stack grows with the window */
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--stack-height) * 0.93));
     gap: 2.25rem;
     align-items: center;
-    padding-block: 1.5rem 2rem;
+    min-height: calc(100svh - 66px);
+    padding-block: 1.5rem;
 }
 
 .hero-copy {
@@ -12,7 +14,7 @@
 }
 
 .hero-name {
-    font-size: min(14.8cqw, 88px);
+    font-size: min(14.8cqw, 136px);
     font-weight: 800;
     letter-spacing: -0.045em;
     line-height: 1;
@@ -66,7 +68,7 @@
 /* Stack */
 .stack {
     position: relative;
-    height: 570px;
+    height: var(--stack-height);
     perspective: 1300px;
     user-select: none;
     -webkit-user-select: none;
@@ -125,8 +127,8 @@
 .stack-list {
     position: absolute;
     right: 0;
-    top: 74px;
-    width: 150px;
+    top: 13%;
+    width: 29%;
     display: grid;
     gap: 6px;
 }
@@ -177,7 +179,9 @@
 
 @media (max-width: 940px) {
     .hero {
+        --stack-height: 570px;
         grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
     }
     .stack {
         width: 100%;

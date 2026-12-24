@@ -75,7 +75,7 @@
         const small = width < 420;
         const sway = calm.matches ? 0 : Math.sin(time / 1700) * 3;
         rig.style.transform = `translate(${-width * (small ? 0.175 : 0.185)}px, -14px) ` +
-            `scale(${small ? 0.66 : 0.9}) rotateX(58deg) rotateZ(${45 + sway}deg)`;
+            `scale(${small ? 0.66 : Math.min(width / 520, stack.clientHeight / 570) * 0.9}) rotateX(58deg) rotateZ(${45 + sway}deg)`;
     }
 
     let nextStop = performance.now() + 3600;
