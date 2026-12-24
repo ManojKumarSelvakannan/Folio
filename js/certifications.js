@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("hashchange", () => show(location.hash.slice(1)));
     show(location.hash.slice(1));
 
-    // Arriving from a badge on the home page: start at the top, not at the panel
+    // Arriving on a link to one credential: start at the top, not at the panel
     if (location.hash) {
         history.scrollRestoration = "manual";
         window.addEventListener("load", () => requestAnimationFrame(() =>

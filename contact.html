@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Manoj Kumar Selvakannan</title>
+    <meta name="description" content="Contact Manoj Kumar Selvakannan by email, phone, or LinkedIn.">
+    <meta name="theme-color" content="#0b0f19">
+
+    <!-- Open Graph (link previews) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact | Manoj Kumar Selvakannan">
+    <meta property="og:description" content="Contact Manoj Kumar Selvakannan by email, phone, or LinkedIn.">
+    <meta property="og:url" content="https://manojkumarselvakannan.github.io/Folio/contact.html">
+    <meta property="og:image" content="https://manojkumarselvakannan.github.io/Folio/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Manoj Kumar Selvakannan, Salesforce Admin and Developer">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (emoji placeholder; replace with your own file if you like) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
+
+    <!-- Fonts: Sora (headings), Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- Carries the tile colour over from the previous page -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (sessionStorage.getItem("arriving")) document.documentElement.classList.add("arriving");
+            sessionStorage.removeItem("arriving");
+        } catch {}
+    </script>
+</head>
+<body data-page="contact">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span>Manoj Kumar</span>
+            </a>
+            <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-secondary btn-small">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+            </a>
+        </div>
+    </header>
+
+    <nav class="page-tabs" aria-label="Pages">
+        <a href="about.html" data-page="about">About</a>
+        <a href="experience.html" data-page="experience">Experience</a>
+        <a href="solutions.html" data-page="solutions">Solutions</a>
+        <a href="skills.html" data-page="skills">Skills</a>
+        <a href="certifications.html" data-page="certifications">Certifications</a>
+        <a href="contact.html" data-page="contact" aria-current="page">Contact</a>
+    </nav>
+
+    <div class="page-band">
+        <div class="wrap">
+            <h1>Contact</h1>
+            <p>Get in touch about Salesforce work.</p>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="row">
+            <h2 class="row-side">Email</h2>
+            <div>
+                <p class="contact-value"><a class="contact-link" href="mailto:manojkumarselvakannan@gmail.com">manojkumarselvakannan@gmail.com</a></p>
+            </div>
+        </section>
+        <section class="row">
+            <h2 class="row-side">Phone</h2>
+            <div>
+                <p class="contact-value"><a class="contact-link" href="tel:+12269754746">+1-(226)-975-4746</a></p>
+            </div>
+        </section>
+        <section class="row">
+            <h2 class="row-side">Location</h2>
+            <div>
+                <p class="contact-value">Mississauga, ON</p>
+            </div>
+        </section>
+        <section class="row">
+            <h2 class="row-side">LinkedIn</h2>
+            <div>
+                <p class="contact-value"><a class="contact-link" href="https://www.linkedin.com/in/manojkumarselvakannan" target="_blank" rel="noopener noreferrer">manojkumarselvakannan</a></p>
+            </div>
+        </section>
+        <section class="row">
+            <h2 class="row-side">Trailhead</h2>
+            <div>
+                <p class="contact-value"><a class="contact-link" href="https://www.salesforce.com/trailblazer/wcioz9mddt7ru5sa1r" target="_blank" rel="noopener noreferrer">Trailblazer profile</a></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

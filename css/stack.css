@@ -1,0 +1,202 @@
+/* HOME PAGE: name, and the 3D stack of tiles that works as the menu */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    gap: 2.25rem;
+    align-items: center;
+    padding-block: 1.5rem 2rem;
+}
+
+.hero-copy {
+    container-type: inline-size; /* the name is sized to fit this column */
+}
+
+.hero-name {
+    font-size: min(14.8cqw, 88px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1;
+}
+
+.hero-name > span {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+}
+
+.hero-name > span:last-child {
+    color: var(--open, var(--accent-blue));
+    transition: color 0.5s ease;
+}
+
+.hero-name i {
+    display: inline-block;
+    font-style: normal;
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--n) * 35ms);
+}
+
+@keyframes rise {
+    from { transform: translateY(115%); }
+}
+
+.hero-role {
+    margin-top: 1.25rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.hero-text {
+    max-width: 52ch;
+    margin: 0.6rem 0 1.6rem;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.hero-actions .btn {
+    padding: 0.85rem 1.5rem;
+}
+
+/* Stack */
+.stack {
+    position: relative;
+    height: 570px;
+    perspective: 1300px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.stack::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.19), transparent);
+}
+
+.stack-tiles,
+.stack-tiles * {
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.stack-tiles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+}
+
+.tile {
+    position: absolute;
+    width: 226px;
+    height: 226px;
+    margin: -113px;
+    cursor: pointer;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tile i,
+.tile-top {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    background: var(--tile-side);
+}
+
+.tile-top {
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 11px 24px;
+    background: var(--tile);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font: 700 20px/1 var(--font-heading);
+    transform: translateZ(14px);
+}
+
+/* Plain links beside the stack */
+.stack-list {
+    position: absolute;
+    right: 0;
+    top: 74px;
+    width: 150px;
+    display: grid;
+    gap: 6px;
+}
+
+.stack-list a {
+    min-height: 44px;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border-radius: 8px;
+    background: #111a2c;
+    color: #b6c2d4;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.stack-list a::before {
+    content: "";
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--tile);
+}
+
+.stack-list a.open {
+    background: var(--tile-side);
+    color: #fff;
+}
+
+.stack-note {
+    position: absolute;
+    inset: auto 0 0;
+    min-height: 54px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.stack-note strong {
+    display: block;
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+}
+
+@media (max-width: 940px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .stack {
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 620px) {
+    .stack {
+        height: 500px;
+    }
+    .stack-list {
+        top: 58px;
+        width: 126px;
+    }
+    .stack-list a {
+        padding: 6px 9px;
+        gap: 7px;
+        font-size: 0.81rem;
+    }
+}

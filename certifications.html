@@ -24,7 +24,7 @@
     <!-- Fonts: Sora (headings), Inter (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
 
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,60 +35,57 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/certifications.css">
 
-    <!-- Lets the phone menu collapse only when JavaScript is available -->
-    <script>document.documentElement.classList.add("js");</script>
+    <!-- Carries the tile colour over from the previous page -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (sessionStorage.getItem("arriving")) document.documentElement.classList.add("arriving");
+            sessionStorage.removeItem("arriving");
+        } catch {}
+    </script>
 </head>
-<body>
+<body data-page="certifications">
 
-    <!-- ANIMATED PARTICLE BACKGROUND -->
-    <div id="particles-js" aria-hidden="true"></div>
-
-    <!-- TOP NAVIGATION -->
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="index.html#about" class="brand">
+            <a href="index.html" class="brand">
                 <span class="brand-mark" aria-hidden="true">MK</span>
                 <span>Manoj Kumar</span>
             </a>
-
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
-            </button>
-
-            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-                <ul class="nav-links">
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#experience">Experience</a></li>
-                    <li><a href="index.html#projects">Solutions</a></li>
-                    <li><a href="index.html#skills">Skills</a></li>
-                    <li><a href="certifications.html" class="active" aria-current="page">Certifications</a></li>
-                    <li><a href="index.html#education">Education</a></li>
-                    <li><a href="index.html#contact">Contact</a></li>
-                </ul>
-                <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-secondary btn-small">
-                    <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
-                </a>
-            </nav>
+            <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-secondary btn-small">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+            </a>
         </div>
     </header>
 
-    <main class="main-content cert-page">
-        <header class="cert-intro">
-            <h1>Certified to run Salesforce, and to build on it.</h1>
-            <p>Pick a credential. Drag its badge to spin it, or open the certificate.</p>
-        </header>
+    <nav class="page-tabs" aria-label="Pages">
+        <a href="about.html" data-page="about">About</a>
+        <a href="experience.html" data-page="experience">Experience</a>
+        <a href="solutions.html" data-page="solutions">Solutions</a>
+        <a href="skills.html" data-page="skills">Skills</a>
+        <a href="certifications.html" data-page="certifications" aria-current="page">Certifications</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+    </nav>
 
+    <div class="page-band">
+        <div class="wrap">
+            <h1>Certifications</h1>
+            <p>Pick a credential. Drag its badge to spin it, or open the certificate.</p>
+        </div>
+    </div>
+
+    <main class="main-content">
         <nav class="cert-tabs" aria-label="Certifications">
             <a class="cert-tab" id="tab-platform-developer" href="#platform-developer">
-                <img src="images/certs/badge-platform-developer.png" width="640" height="627" alt="" style="view-transition-name: badge-platform-developer">
+                <img src="images/certs/badge-platform-developer.png" width="640" height="627" alt="">
                 <span><strong>Platform Developer</strong><small>Dec 2026</small></span>
             </a>
             <a class="cert-tab" id="tab-administrator" href="#administrator">
-                <img src="images/certs/badge-administrator.png" width="640" height="627" alt="" style="view-transition-name: badge-administrator">
+                <img src="images/certs/badge-administrator.png" width="640" height="627" alt="">
                 <span><strong>Administrator</strong><small>Mar 2025</small></span>
             </a>
             <a class="cert-tab" id="tab-ai-associate" href="#ai-associate">
-                <img src="images/certs/badge-ai-associate.png" width="640" height="627" alt="" style="view-transition-name: badge-ai-associate">
+                <img src="images/certs/badge-ai-associate.png" width="640" height="627" alt="">
                 <span><strong>AI Associate</strong><small>Mar 2025</small></span>
             </a>
         </nav>
@@ -168,10 +165,7 @@
         <img src="data:," alt="">
     </dialog>
 
-    <!-- JavaScript Files -->
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
     <script src="js/certifications.js"></script>
-    <script src="js/particles-config.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

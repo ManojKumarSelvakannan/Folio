@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Manoj Kumar Selvakannan</title>
+    <meta name="description" content="Salesforce skills across Apex, Lightning Web Components, Flow, integrations, and administration.">
+    <meta name="theme-color" content="#0b0f19">
+
+    <!-- Open Graph (link previews) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Skills | Manoj Kumar Selvakannan">
+    <meta property="og:description" content="Salesforce skills across Apex, Lightning Web Components, Flow, integrations, and administration.">
+    <meta property="og:url" content="https://manojkumarselvakannan.github.io/Folio/skills.html">
+    <meta property="og:image" content="https://manojkumarselvakannan.github.io/Folio/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Manoj Kumar Selvakannan, Salesforce Admin and Developer">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (emoji placeholder; replace with your own file if you like) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
+
+    <!-- Fonts: Sora (headings), Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS Modules -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+
+    <!-- Carries the tile colour over from the previous page -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (sessionStorage.getItem("arriving")) document.documentElement.classList.add("arriving");
+            sessionStorage.removeItem("arriving");
+        } catch {}
+    </script>
+</head>
+<body data-page="skills">
+
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span>Manoj Kumar</span>
+            </a>
+            <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-secondary btn-small">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+            </a>
+        </div>
+    </header>
+
+    <nav class="page-tabs" aria-label="Pages">
+        <a href="about.html" data-page="about">About</a>
+        <a href="experience.html" data-page="experience">Experience</a>
+        <a href="solutions.html" data-page="solutions">Solutions</a>
+        <a href="skills.html" data-page="skills" aria-current="page">Skills</a>
+        <a href="certifications.html" data-page="certifications">Certifications</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+    </nav>
+
+    <div class="page-band">
+        <div class="wrap">
+            <h1>Skills</h1>
+            <p>What I work with on the Salesforce platform.</p>
+        </div>
+    </div>
+
+    <main class="main-content">
+        <section class="row">
+            <div class="row-side">Development</div>
+            <div>
+                <h2>Code on the platform</h2>
+                <div class="tag-group">
+                    <span class="tag">Apex Triggers & Classes</span>
+                    <span class="tag">Lightning Web Components (LWC)</span>
+                    <span class="tag">SOQL / SOSL</span>
+                </div>
+            </div>
+        </section>
+        <section class="row">
+            <div class="row-side">Automation</div>
+            <div>
+                <h2>Work that runs itself</h2>
+                <div class="tag-group">
+                    <span class="tag">Salesforce Flows</span>
+                </div>
+            </div>
+        </section>
+        <section class="row">
+            <div class="row-side">Integration</div>
+            <div>
+                <h2>Connected systems</h2>
+                <div class="tag-group">
+                    <span class="tag">REST / SOAP APIs</span>
+                </div>
+            </div>
+        </section>
+        <section class="row">
+            <div class="row-side">Administration</div>
+            <div>
+                <h2>Access, data, and sites</h2>
+                <div class="tag-group">
+                    <span class="tag">Security & Roles</span>
+                    <span class="tag">Data Loader</span>
+                    <span class="tag">Experience Cloud</span>
+                </div>
+            </div>
+        </section>
+        <section class="row">
+            <div class="row-side">Delivery</div>
+            <div>
+                <h2>How I work</h2>
+                <div class="tag-group">
+                    <span class="tag">Agile / Scrum</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,81 +1,45 @@
-document.addEventListener("DOMContentLoaded", function () {
-    const navLinks = document.querySelectorAll(".nav-links a");
-    const sections = [];
+// Page change: the clicked tile's colour fills the screen, then the next page fades in from it.
+(function () {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let leaving = false;
 
-    navLinks.forEach(link => {
-        const id = link.getAttribute("href").substring(1);
-        const section = document.getElementById(id);
-        if (section) sections.push({ id, link, section });
-    });
-
-    function setActive(id) {
-        navLinks.forEach(l => {
-            const isActive = l.getAttribute("href") === "#" + id;
-            l.classList.toggle("active", isActive);
-            if (isActive) l.setAttribute("aria-current", "true");
-            else l.removeAttribute("aria-current");
-        });
-    }
-
-    // The last section is too short to reach the middle of the screen
-    function atPageEnd() {
-        return window.scrollY > 0 &&
-            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-    }
-
-    function setActiveAtEnd() {
-        // Prefer the section the visitor clicked, if it is on screen
-        const clicked = sections.find(s => "#" + s.id === location.hash);
-        const top = clicked ? clicked.section.getBoundingClientRect().top : -1;
-        const onScreen = top >= 0 && top < window.innerHeight;
-        setActive(onScreen ? clicked.id : sections[sections.length - 1].id);
-    }
-
-    // Already at the bottom, a click changes the hash without scrolling
-    window.addEventListener("hashchange", () => {
-        if (atPageEnd() && sections.length) setActiveAtEnd();
-    });
-
-    let wasAtEnd = false;
-    window.addEventListener("scroll", () => {
-        const atEnd = atPageEnd();
-        if (atEnd && !wasAtEnd && sections.length) {
-            setActiveAtEnd();
-        } else if (!atEnd && wasAtEnd) {
-            const line = window.innerHeight * 0.42;
-            const current = sections.filter(s => s.section.getBoundingClientRect().top <= line).pop();
-            if (current) setActive(current.id);
+    function openPage(link, x, y) {
+        if (leaving) return;
+        if (calm.matches) {
+            location.href = link.href;
+            return;
         }
-        wasAtEnd = atEnd;
-    }, { passive: true });
-
-    // Phone menu
-    const toggle = document.querySelector(".menu-toggle");
-    const nav = document.getElementById("site-nav");
-
-    function setMenu(open) {
-        nav.classList.toggle("open", open);
-        toggle.setAttribute("aria-expanded", String(open));
+        leaving = true;
+        const flood = document.createElement("div");
+        flood.className = "flood";
+        flood.dataset.page = link.dataset.page;
+        flood.style.setProperty("--x", x + "px");
+        flood.style.setProperty("--y", y + "px");
+        document.body.append(flood);
+        flood.getBoundingClientRect(); // start the transition from the small circle
+        flood.classList.add("full");
+        setTimeout(() => {
+            try { sessionStorage.setItem("arriving", "1"); } catch {}
+            location.href = link.href;
+        }, 480);
     }
+    window.openPage = openPage;
 
-    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-    nav.addEventListener("click", e => {
-        if (e.target.closest("a")) setMenu(false);
+    document.addEventListener("click", e => {
+        const link = e.target.closest("a[data-page]");
+        if (!link || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (link.getAttribute("aria-current")) return;
+        const box = link.getBoundingClientRect();
+        openPage(link, e.clientX || box.left + box.width / 2, e.clientY || box.top + box.height / 2);
     });
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape" && nav.classList.contains("open")) {
-            setMenu(false);
-            toggle.focus();
-        }
+
+    // Coming back with the browser's Back button can restore the page mid-transition
+    window.addEventListener("pageshow", e => {
+        if (!e.persisted) return;
+        leaving = false;
+        document.querySelectorAll(".flood").forEach(f => f.remove());
+        document.documentElement.classList.remove("arriving");
+        try { sessionStorage.removeItem("arriving"); } catch {}
     });
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !atPageEnd()) setActive(entry.target.id);
-            });
-        }, { rootMargin: "-40% 0px -55% 0px" });
-
-        sections.forEach(s => observer.observe(s.section));
-    }
-});
+})();
