@@ -1,0 +1,244 @@
+/* CONTACT PAGE: 3D picture card and the buttons beside it */
+.colour-email     { --face: #c42c6c; --edge: #7d1843; }
+.colour-phone     { --face: #d9540f; --edge: #8a3409; }
+.colour-linkedin  { --face: #1573d1; --edge: #0c4484; }
+.colour-trailhead { --face: #13804f; --edge: #0a4c2e; }
+.colour-resume    { --face: #d13f2b; --edge: #862314; }
+.colour-location  { --face: #8547bd; --edge: #532a79; }
+
+.contact-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+/* Card */
+.contact-stage {
+    position: relative;
+    height: 480px;
+    display: grid;
+    place-items: center;
+    perspective: 1300px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.contact-stage.dragging {
+    cursor: grabbing;
+}
+
+.contact-stage::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+    background: radial-gradient(closest-side, var(--face), transparent);
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.contact-card {
+    position: relative;
+    width: min(680px, 92%);
+    aspect-ratio: 1.62;
+    container-type: inline-size;
+}
+
+.contact-card,
+.card-spin,
+.card-side {
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.card-spin {
+    position: absolute;
+    inset: 0;
+    font-size: clamp(9px, 2.9cqw, 19px);
+}
+
+.card-layer {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    background: var(--edge);
+    transition: background 0.4s ease;
+}
+
+.card-side {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(13px);
+}
+
+.card-side.back {
+    transform: rotateY(180deg) translateZ(13px);
+}
+
+.card-side > * {
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-side svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 600 / 280;
+    overflow: visible;
+}
+
+.card-base {
+    inset: 0;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--edge);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.card-base svg {
+    overflow: hidden;
+}
+
+.card-middle,
+.card-front {
+    inset: 0 0 auto;
+}
+
+.card-middle { transform: translateZ(22px); }
+.card-front { transform: translateZ(46px); }
+
+.card-caption {
+    inset: auto 0 0;
+    height: 24.4%;
+    padding: 0 1.7em;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transform: translateZ(12px);
+    font-weight: 500;
+}
+
+.card-caption strong {
+    font-family: var(--font-heading);
+    font-size: 1.5em;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+}
+
+.card-side .ring {
+    animation: card-ring 1.1s infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.card-side .bob {
+    animation: card-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes card-ring {
+    0%, 60%, 100% { rotate: 0deg; }
+    10%, 30% { rotate: -7deg; }
+    20%, 40% { rotate: 7deg; }
+}
+
+@keyframes card-bob {
+    50% { transform: translateY(-9px); }
+}
+
+/* Buttons */
+.contact-list {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.contact-choice {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 64px;
+    padding: 0.5rem 1.1rem 0.5rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #141d30;
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, translate 0.2s ease;
+}
+
+.contact-choice.selected {
+    background: var(--edge);
+    border-color: var(--face);
+    translate: -8px 0;
+}
+
+.contact-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: var(--face);
+    font-size: 1.2rem;
+}
+
+.contact-hint {
+    color: #c3cfdf;
+    font-size: 0.94rem;
+    font-weight: 500;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Laptops: keep the whole card and every button on the first screen */
+@media (min-width: 1001px) {
+    [data-page="contact"] .page-band {
+        padding: 1.4rem 0 1.3rem;
+    }
+    [data-page="contact"] .page-band h1 {
+        font-size: 3rem;
+    }
+    [data-page="contact"] .page-band p {
+        margin-top: 0.2rem;
+    }
+    .contact-page {
+        padding-block: 1.25rem;
+    }
+    .contact-stage {
+        height: clamp(410px, 100svh - 320px, 520px);
+    }
+    .contact-card {
+        width: min(92%, clamp(600px, 150svh - 520px, 760px));
+    }
+    .contact-list {
+        gap: 0.55rem;
+    }
+    .contact-choice {
+        min-height: 60px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .contact-page {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+    .contact-stage {
+        height: min(66vw, 480px);
+    }
+    .contact-choice.selected {
+        translate: none;
+    }
+}

@@ -30,9 +30,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=2">
-    <link rel="stylesheet" href="css/base.css?v=2">
-    <link rel="stylesheet" href="css/components.css?v=2">
+    <link rel="stylesheet" href="css/variables.css?v=3">
+    <link rel="stylesheet" href="css/base.css?v=3">
+    <link rel="stylesheet" href="css/components.css?v=3">
+    <link rel="stylesheet" href="css/contact.css?v=3">
 
     <!-- Carries the tile colour over from the previous page -->
     <script>
@@ -73,39 +74,60 @@
         </div>
     </div>
 
-    <main class="main-content">
-        <section class="row">
-            <h2 class="row-side">Email</h2>
-            <div>
-                <p class="contact-value"><a class="contact-link" href="mailto:manojkumarselvakannan@gmail.com">manojkumarselvakannan@gmail.com</a></p>
-            </div>
-        </section>
-        <section class="row">
-            <h2 class="row-side">Phone</h2>
-            <div>
-                <p class="contact-value"><a class="contact-link" href="tel:+12269754746">+1-(226)-975-4746</a></p>
-            </div>
-        </section>
-        <section class="row">
-            <h2 class="row-side">Location</h2>
-            <div>
-                <p class="contact-value">Mississauga, ON</p>
-            </div>
-        </section>
-        <section class="row">
-            <h2 class="row-side">LinkedIn</h2>
-            <div>
-                <p class="contact-value"><a class="contact-link" href="https://www.linkedin.com/in/manojkumarselvakannan" target="_blank" rel="noopener noreferrer">manojkumarselvakannan</a></p>
-            </div>
-        </section>
-        <section class="row">
-            <h2 class="row-side">Trailhead</h2>
-            <div>
-                <p class="contact-value"><a class="contact-link" href="https://www.salesforce.com/trailblazer/wcioz9mddt7ru5sa1r" target="_blank" rel="noopener noreferrer">Trailblazer profile</a></p>
-            </div>
-        </section>
+    <main class="main-content contact-page">
+        <!-- 3D card: built by js/contact.js from the list beside it -->
+        <div class="contact-stage colour-email" aria-hidden="true">
+            <div class="contact-card"></div>
+        </div>
+
+        <ul class="contact-list">
+                <li>
+                    <a href="mailto:manojkumarselvakannan@gmail.com" class="contact-choice colour-email" data-id="email" data-value="manojkumarselvakannan@gmail.com">
+                        <span class="contact-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
+                        <span class="contact-label">Email</span>
+                        <span class="contact-hint">Write to me</span><span class="sr-only">manojkumarselvakannan@gmail.com</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="tel:+12269754746" class="contact-choice colour-phone" data-id="phone" data-value="+1-(226)-975-4746">
+                        <span class="contact-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                        <span class="contact-label">Phone</span>
+                        <span class="contact-hint">Call me</span><span class="sr-only">+1-(226)-975-4746</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/manojkumarselvakannan" target="_blank" rel="noopener noreferrer" class="contact-choice colour-linkedin" data-id="linkedin" data-value="manojkumarselvakannan">
+                        <span class="contact-icon"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></span>
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-hint">Connect</span><span class="sr-only">manojkumarselvakannan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.salesforce.com/trailblazer/wcioz9mddt7ru5sa1r" target="_blank" rel="noopener noreferrer" class="contact-choice colour-trailhead" data-id="trailhead" data-value="Trailblazer profile">
+                        <span class="contact-icon"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></span>
+                        <span class="contact-label">Trailhead</span>
+                        <span class="contact-hint">See my profile</span><span class="sr-only">Trailblazer profile</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="contact-choice colour-resume" data-id="resume" data-value="Download my resume">
+                        <span class="contact-icon"><i class="fa-solid fa-download" aria-hidden="true"></i></span>
+                        <span class="contact-label">Resume</span>
+                        <span class="contact-hint">Download PDF</span><span class="sr-only">Download my resume</span>
+                    </a>
+                </li>
+                <li>
+                    <div class="contact-choice colour-location" data-id="location" data-value="Mississauga, ON">
+                        <span class="contact-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                        <span class="contact-label">Location</span>
+                        <span class="contact-hint">Mississauga, ON</span>
+                    </div>
+                </li>
+        </ul>
     </main>
 
-    <script src="js/main.js?v=2"></script>
+    <script src="js/contact-art.js?v=3"></script>
+    <script src="js/contact.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
 </body>
 </html>
