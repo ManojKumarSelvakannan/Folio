@@ -40,36 +40,104 @@
     font-weight: 700;
 }
 
-/* Page links, one colour each (see variables.css) */
+/* Page links: one bar, a small tile per page, and a highlight that slides */
 .page-tabs {
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: 0.9rem var(--page-gap);
+    position: relative;
+    width: calc(min(100%, var(--page-width)) - 2 * var(--page-gap));
+    margin: 0.7rem auto;
+    padding: 5px;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #121a2b;
 }
 
 .page-tabs a {
-    min-height: 44px;
-    display: grid;
-    place-items: center;
-    border-radius: 9px;
-    background: var(--tile-side);
-    color: #fff;
-    font-size: 0.9rem;
+    position: relative;
+    z-index: 1;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border-radius: 10px;
+    color: #9fadc2;
+    font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
-    transition: translate 0.2s ease;
+    transition: color 0.25s ease;
 }
 
-.page-tabs a:hover {
-    translate: 0 -3px;
-}
-
+.page-tabs a:hover,
 .page-tabs a[aria-current] {
+    color: #fff;
+}
+
+/* js/main.js adds .tab-slide; without it the current tab carries the highlight itself */
+.tab-slide,
+.page-tabs:not(.sliding) a[aria-current] {
+    background: linear-gradient(180deg,
+        color-mix(in srgb, var(--tile) 40%, #121a2b),
+        color-mix(in srgb, var(--tile) 22%, #121a2b));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile-light) 55%, transparent);
+}
+
+.tab-slide {
+    position: absolute;
+    border-radius: 10px;
+}
+
+.tab-slide.moving {
+    transition: left 0.34s cubic-bezier(0.2, 0.9, 0.2, 1), top 0.34s cubic-bezier(0.2, 0.9, 0.2, 1),
+        width 0.34s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* Small copy of the home page tile */
+.tab-tile {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transform: rotateX(56deg) rotateZ(45deg);
+    transition: transform 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.tab-tile i {
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--tile-side) 60%, #2a3650);
+    transition: background 0.25s ease;
+}
+
+.tab-tile i:nth-child(2) { transform: translateZ(2.5px); }
+.tab-tile i:nth-child(3) {
+    background: color-mix(in srgb, var(--tile) 55%, #46536c);
+    transform: translateZ(5px);
+}
+
+.page-tabs a:hover .tab-tile {
+    transform: rotateX(56deg) rotateZ(45deg) translateZ(7px);
+}
+
+.page-tabs a[aria-current] .tab-tile {
+    transform: rotateX(56deg) rotateZ(45deg) translateZ(9px) scale(1.12);
+}
+
+.page-tabs a:hover .tab-tile i,
+.page-tabs a[aria-current] .tab-tile i {
+    background: var(--tile-side);
+}
+
+.page-tabs a:hover .tab-tile i:nth-child(3) {
     background: var(--tile);
-    box-shadow: inset 0 0 0 2px #fff;
+}
+
+.page-tabs a[aria-current] .tab-tile i:nth-child(3) {
+    background: color-mix(in srgb, var(--tile) 82%, #fff);
 }
 
 /* Coloured page heading */
@@ -80,11 +148,12 @@
 }
 
 .page-band {
-    padding: 3rem 0 2.6rem;
-    background: var(--tile);
+    padding: 2.75rem 0 2.4rem;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tile) 30%, var(--bg-dark)), var(--bg-dark) 78%);
 }
 
 .page-band h1 {
+    color: var(--tile-light);
     font-size: clamp(2.4rem, 6vw, 4.2rem);
     font-weight: 800;
     letter-spacing: -0.04em;
@@ -318,12 +387,12 @@ ul.bullets li {
     }
 }
 
-/* Tile colour: fills the screen on the way out, fades on the way in */
+/* From a home page tile: its colour fills the screen, then clears on the next page */
 .flood {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: var(--tile);
+    background: var(--tile-deep);
     clip-path: circle(0 at var(--x) var(--y));
     pointer-events: none;
     transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.3, 1);
@@ -333,18 +402,34 @@ ul.bullets li {
     clip-path: circle(150vmax at var(--x) var(--y));
 }
 
-.arriving body::after {
+.from-tile body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: var(--tile);
+    background: var(--tile-deep);
     pointer-events: none;
     animation: clear 0.45s 0.05s ease both;
 }
 
 @keyframes clear {
     to { opacity: 0; visibility: hidden; }
+}
+
+/* From a tab: the bar stays put while the page below it changes */
+.leaving .page-band,
+.leaving main {
+    opacity: 0;
+    transition: opacity 0.24s ease;
+}
+
+.from-tab .page-band,
+.from-tab main {
+    animation: page-in 0.4s ease both;
+}
+
+@keyframes page-in {
+    from { opacity: 0; }
 }
 
 /* ---------- Responsive overrides (keep at the END of this file) ---------- */
@@ -355,8 +440,16 @@ ul.bullets li {
     .page-tabs a {
         grid-column: span 2;
     }
-    .page-tabs a:nth-child(n + 4) {
+    .page-tabs a:nth-of-type(n + 4) {
         grid-column: span 3;
+    }
+    .page-tabs a {
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+    .tab-tile {
+        width: 17px;
+        height: 17px;
     }
     .page-band {
         padding: 2rem 0 1.8rem;

@@ -13,12 +13,14 @@
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* One colour per page: tile, tile side, and a light version for text */
-[data-page="about"]          { --tile: #1573d1; --tile-side: #0d4f93; --tile-text: #4aa8ff; }
-[data-page="experience"]     { --tile: #d9540f; --tile-side: #97390a; --tile-text: #ff7d3f; }
-[data-page="skills"]         { --tile: #8547bd; --tile-side: #5a2f82; --tile-text: #b684e6; }
-[data-page="certifications"] { --tile: #13804f; --tile-side: #0c5836; --tile-text: #34c884; }
-[data-page="contact"]        { --tile: #c42c6c; --tile-side: #881c4a; --tile-text: #f56ba4; }
+/* One colour per page: tile, tile side, and lighter versions for text */
+[data-page="about"]          { --tile: #1573d1; --tile-side: #0d4f93; --tile-text: #4aa8ff; --tile-light: #6cb8ff; }
+[data-page="experience"]     { --tile: #d9540f; --tile-side: #97390a; --tile-text: #ff7d3f; --tile-light: #ff9a66; }
+[data-page="skills"]         { --tile: #8547bd; --tile-side: #5a2f82; --tile-text: #b684e6; --tile-light: #c19bec; }
+[data-page="certifications"] { --tile: #13804f; --tile-side: #0c5836; --tile-text: #34c884; --tile-light: #52d69c; }
+[data-page="contact"]        { --tile: #c42c6c; --tile-side: #881c4a; --tile-text: #f56ba4; --tile-light: #f784b1; }
 
 body { --accent: var(--accent-blue); }
 body[data-page] { --accent: var(--tile-text); }
+
+[data-page] { --tile-deep: color-mix(in srgb, var(--tile) 42%, var(--bg-dark)); }

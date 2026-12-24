@@ -30,16 +30,17 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=4">
-    <link rel="stylesheet" href="css/base.css?v=4">
-    <link rel="stylesheet" href="css/components.css?v=4">
-    <link rel="stylesheet" href="css/contact.css?v=4">
+    <link rel="stylesheet" href="css/variables.css?v=5">
+    <link rel="stylesheet" href="css/base.css?v=5">
+    <link rel="stylesheet" href="css/components.css?v=5">
+    <link rel="stylesheet" href="css/contact.css?v=5">
 
-    <!-- Carries the tile colour over from the previous page -->
+    <!-- Continues the animation that started on the previous page -->
     <script>
         document.documentElement.classList.add("js");
         try {
-            if (sessionStorage.getItem("arriving")) document.documentElement.classList.add("arriving");
+            const from = sessionStorage.getItem("arriving"); // "tile" or "tab"
+            if (from) document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
     </script>
@@ -59,11 +60,11 @@
     </header>
 
     <nav class="page-tabs" aria-label="Pages">
-        <a href="about.html" data-page="about">About</a>
-        <a href="experience.html" data-page="experience">Experience</a>
-        <a href="skills.html" data-page="skills">Skills</a>
-        <a href="certifications.html" data-page="certifications">Certifications</a>
-        <a href="contact.html" data-page="contact" aria-current="page">Contact</a>
+        <a href="about.html" data-page="about"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>About</a>
+        <a href="experience.html" data-page="experience"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Experience</a>
+        <a href="skills.html" data-page="skills"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Skills</a>
+        <a href="certifications.html" data-page="certifications"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Certifications</a>
+        <a href="contact.html" data-page="contact" aria-current="page"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
     <div class="page-band">
@@ -125,8 +126,8 @@
         </ul>
     </main>
 
-    <script src="js/contact-art.js?v=4"></script>
-    <script src="js/contact.js?v=4"></script>
-    <script src="js/main.js?v=4"></script>
+    <script src="js/contact-art.js?v=5"></script>
+    <script src="js/contact.js?v=5"></script>
+    <script src="js/main.js?v=5"></script>
 </body>
 </html>
