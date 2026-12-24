@@ -46,7 +46,7 @@
     margin: 0 auto;
     padding: 0.9rem var(--page-gap);
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.5rem;
 }
 
@@ -350,7 +350,13 @@ ul.bullets li {
 /* ---------- Responsive overrides (keep at the END of this file) ---------- */
 @media (max-width: 700px) {
     .page-tabs {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .page-tabs a {
+        grid-column: span 2;
+    }
+    .page-tabs a:nth-child(n + 4) {
+        grid-column: span 3;
     }
     .page-band {
         padding: 2rem 0 1.8rem;

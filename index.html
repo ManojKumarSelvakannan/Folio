@@ -30,16 +30,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=3">
-    <link rel="stylesheet" href="css/base.css?v=3">
-    <link rel="stylesheet" href="css/components.css?v=3">
-    <link rel="stylesheet" href="css/stack.css?v=3">
+    <link rel="stylesheet" href="css/variables.css?v=4">
+    <link rel="stylesheet" href="css/base.css?v=4">
+    <link rel="stylesheet" href="css/components.css?v=4">
+    <link rel="stylesheet" href="css/stack.css?v=4">
 
     <!-- Old links such as index.html#experience now have their own pages -->
     <script>
         document.documentElement.classList.add("js");
         (function () {
-            const moved = { about: "about", experience: "experience", projects: "solutions", skills: "skills", education: "about", contact: "contact" };
+            const moved = { about: "about", experience: "experience", projects: "experience", skills: "skills", education: "about", contact: "contact" };
             const page = moved[location.hash.slice(1)];
             if (page) location.replace(page + ".html");
         })();
@@ -66,7 +66,6 @@
             <nav class="stack-list" aria-label="Pages">
                 <a href="about.html" data-page="about" data-note="Who I am, and what I studied">About</a>
                 <a href="experience.html" data-page="experience" data-note="Four roles since 2022">Experience</a>
-                <a href="solutions.html" data-page="solutions" data-note="Things I have built">Solutions</a>
                 <a href="skills.html" data-page="skills" data-note="Apex, LWC, Flow, and more">Skills</a>
                 <a href="certifications.html" data-page="certifications" data-note="Three Salesforce credentials">Certifications</a>
                 <a href="contact.html" data-page="contact" data-note="Email, phone, and LinkedIn">Contact</a>
@@ -75,7 +74,7 @@
         </div>
     </main>
 
-    <script src="js/main.js?v=3"></script>
-    <script src="js/stack.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
+    <script src="js/stack.js?v=4"></script>
 </body>
 </html>
