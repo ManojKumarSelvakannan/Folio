@@ -61,9 +61,10 @@
     animation: counter-spin linear infinite;
 }
 
-.ring-1 .orbit-badge { animation-duration: 16s; animation-direction: reverse; }
-.ring-2 .orbit-badge { animation-duration: 26s; }
-.ring-3 .orbit-badge { animation-duration: 36s; animation-direction: reverse; }
+/* Each badge turns opposite to its ring, so its label stays upright */
+.ring-1 .orbit-badge { animation-duration: 16s; }
+.ring-2 .orbit-badge { animation-duration: 26s; animation-direction: reverse; }
+.ring-3 .orbit-badge { animation-duration: 36s; }
 
 .orbit-badge i {
     font-size: 0.9rem;
@@ -74,8 +75,8 @@
 .badge-lwc  { background: #1589ee; bottom: -22px; }
 .badge-flow { background: #f26623; left: -22px; }
 .badge-api  { background: #9053c7; right: -22px; }
-.badge-sec  { background: #4b6584; top: 25px; left: -10px; }
-.badge-data { background: #20bf6b; bottom: 25px; right: -10px; }
+.badge-sec  { background: #4b6584; top: calc(14.64% - 22px); left: calc(14.64% - 22px); }
+.badge-data { background: #20bf6b; bottom: calc(14.64% - 22px); right: calc(14.64% - 22px); }
 
 @keyframes spin {
     from { transform: rotate(0deg); }
