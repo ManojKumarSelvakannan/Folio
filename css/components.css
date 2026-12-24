@@ -47,7 +47,7 @@
     margin: 0.7rem auto;
     padding: 5px;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     border: 1px solid var(--border);
     border-radius: 14px;
     background: #121a2b;
@@ -117,6 +117,16 @@
 .tab-tile i:nth-child(3) {
     background: color-mix(in srgb, var(--tile) 55%, #46536c);
     transform: translateZ(5px);
+}
+
+.tab-home {
+    font-size: 1rem;
+    transition: color 0.25s ease;
+}
+
+.page-tabs a:hover .tab-home,
+.page-tabs a[aria-current] .tab-home {
+    color: var(--tile-light);
 }
 
 .page-tabs a:hover .tab-tile {
@@ -433,24 +443,31 @@ ul.bullets li {
 }
 
 /* ---------- Responsive overrides (keep at the END of this file) ---------- */
-@media (max-width: 700px) {
+@media (max-width: 1000px) {
     .page-tabs {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .page-tabs a {
-        grid-column: span 2;
-    }
-    .page-tabs a:nth-of-type(n + 4) {
-        grid-column: span 3;
-    }
-    .page-tabs a {
-        gap: 0.5rem;
-        font-size: 0.875rem;
+}
+
+@media (max-width: 520px) {
+    .page-tabs a { /* icon above the name */
+        flex-direction: column;
+        gap: 0.3rem;
+        min-height: 58px;
+        font-size: 0.82rem;
+        line-height: 1.2;
     }
     .tab-tile {
         width: 17px;
         height: 17px;
     }
+    .tab-home {
+        height: 17px;
+        line-height: 17px;
+    }
+}
+
+@media (max-width: 700px) {
     .page-band {
         padding: 2rem 0 1.8rem;
     }

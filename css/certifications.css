@@ -271,6 +271,9 @@
 }
 
 @media (max-width: 860px) {
+    .medal-scene::before {
+        inset: -8% 0; /* keep the glow inside the screen */
+    }
     .cert-panel {
         grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;

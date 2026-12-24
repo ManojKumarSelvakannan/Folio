@@ -14,6 +14,7 @@
 }
 
 /* One colour per page: tile, tile side, and lighter versions for text */
+[data-page="home"]           { --tile: #2b8fc4; --tile-side: #17587c; --tile-text: #38bdf8; --tile-light: #7fd0ff; }
 [data-page="about"]          { --tile: #1573d1; --tile-side: #0d4f93; --tile-text: #4aa8ff; --tile-light: #6cb8ff; }
 [data-page="experience"]     { --tile: #d9540f; --tile-side: #97390a; --tile-text: #ff7d3f; --tile-light: #ff9a66; }
 [data-page="skills"]         { --tile: #8547bd; --tile-side: #5a2f82; --tile-text: #b684e6; --tile-light: #c19bec; }

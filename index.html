@@ -30,14 +30,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=5">
-    <link rel="stylesheet" href="css/base.css?v=5">
-    <link rel="stylesheet" href="css/components.css?v=5">
-    <link rel="stylesheet" href="css/stack.css?v=5">
+    <link rel="stylesheet" href="css/variables.css?v=6">
+    <link rel="stylesheet" href="css/base.css?v=6">
+    <link rel="stylesheet" href="css/components.css?v=6">
+    <link rel="stylesheet" href="css/stack.css?v=6">
 
-    <!-- Old links such as index.html#experience now have their own pages -->
+    <!-- Page fade, and old links such as index.html#experience, which now have their own pages -->
     <script>
         document.documentElement.classList.add("js");
+        try { // arriving from the Home tab: fade in
+            if (sessionStorage.getItem("arriving") === "tab") document.documentElement.classList.add("arriving", "from-tab");
+            sessionStorage.removeItem("arriving");
+        } catch {}
         (function () {
             const moved = { about: "about", experience: "experience", projects: "experience", skills: "skills", education: "about", contact: "contact" };
             const page = moved[location.hash.slice(1)];
@@ -74,7 +78,7 @@
         </div>
     </main>
 
-    <script src="js/main.js?v=5"></script>
-    <script src="js/stack.js?v=5"></script>
+    <script src="js/main.js?v=6"></script>
+    <script src="js/stack.js?v=6"></script>
 </body>
 </html>
