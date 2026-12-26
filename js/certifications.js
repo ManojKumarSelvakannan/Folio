@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia("(max-width: 620px)"); // css/mobile.css: swiped cards, still badges
     const tabs = [...document.querySelectorAll(".cert-tab")];
     const panels = [...document.querySelectorAll(".cert-panel")];
     let current = null;
@@ -88,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
     function frame(time) {
         const dt = Math.min((time - previous) / 16.7, 3); // same speed on any refresh rate
         previous = time;
-        if (current && dt > 0) medals.get(current).step(time, dt);
+        if (current && dt > 0 && !phone.matches) medals.get(current).step(time, dt);
         requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -109,6 +110,7 @@ document.addEventListener("DOMContentLoaded", function () {
             else t.removeAttribute("aria-current");
         });
         medals.get(panel).spinIn();
+        if (phone.matches) panel.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
     }
 
     tabs.forEach(tab => tab.addEventListener("click", e => {

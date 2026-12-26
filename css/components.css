@@ -150,6 +150,11 @@
     background: color-mix(in srgb, var(--tile) 82%, #fff);
 }
 
+/* Extras that css/mobile.css shows on phones */
+.only-phone {
+    display: none;
+}
+
 /* Coloured page heading */
 .wrap {
     max-width: var(--page-width);
@@ -446,24 +451,6 @@ ul.bullets li {
 @media (max-width: 1000px) {
     .page-tabs {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 520px) {
-    .page-tabs a { /* icon above the name */
-        flex-direction: column;
-        gap: 0.3rem;
-        min-height: 58px;
-        font-size: 0.82rem;
-        line-height: 1.2;
-    }
-    .tab-tile {
-        width: 17px;
-        height: 17px;
-    }
-    .tab-home {
-        height: 17px;
-        line-height: 17px;
     }
 }
 

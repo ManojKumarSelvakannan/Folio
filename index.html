@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Manoj Kumar Selvakannan | Salesforce Admin & Developer</title>
     <meta name="description" content="Salesforce Administrator & Developer with 4 years of experience in Apex, LWC, Flow automation, and REST/SOAP integrations.">
     <meta name="theme-color" content="#0b0f19">
@@ -30,10 +30,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=6">
-    <link rel="stylesheet" href="css/base.css?v=6">
-    <link rel="stylesheet" href="css/components.css?v=6">
-    <link rel="stylesheet" href="css/stack.css?v=6">
+    <link rel="stylesheet" href="css/variables.css?v=7">
+    <link rel="stylesheet" href="css/base.css?v=7">
+    <link rel="stylesheet" href="css/components.css?v=7">
+    <link rel="stylesheet" href="css/stack.css?v=7">
+    <link rel="stylesheet" href="css/mobile.css?v=7" media="(max-width: 620px)">
 
     <!-- Page fade, and old links such as index.html#experience, which now have their own pages -->
     <script>
@@ -49,13 +50,14 @@
         })();
     </script>
 </head>
-<body class="home">
+<body class="home" data-page="home">
 
     <main class="main-content hero">
         <div class="hero-copy">
             <h1 class="hero-name" aria-label="Manoj Kumar Selvakannan"><span aria-hidden="true">Manoj Kumar</span><span aria-hidden="true">Selvakannan</span></h1>
             <p class="hero-role">Salesforce Admin & Developer</p>
             <p class="hero-text">4 years of delivering end-to-end CRM solutions, from the screens people use down to the data underneath.</p>
+            <p class="hero-facts only-phone"><span><b>4+</b> years</span> <span><b>3</b> certifications</span> <span><b>50+</b> automations</span></p>
             <div class="hero-actions">
                 <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-primary">
                     <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
@@ -78,7 +80,17 @@
         </div>
     </main>
 
-    <script src="js/main.js?v=6"></script>
-    <script src="js/stack.js?v=6"></script>
+    <!-- Phones only: the bar at the bottom of the screen -->
+    <nav class="page-tabs only-phone" aria-label="Pages">
+        <a href="index.html" data-page="home" aria-current="page"><i class="tab-home fa-solid fa-house" aria-hidden="true"></i>Home</a>
+        <a href="about.html" data-page="about"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>About</a>
+        <a href="experience.html" data-page="experience"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span><span class="only-wide">Experience</span><span class="only-phone">Work</span></a>
+        <a href="skills.html" data-page="skills"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Skills</a>
+        <a href="certifications.html" data-page="certifications"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span><span class="only-wide">Certifications</span><span class="only-phone">Certs</span></a>
+        <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
+    </nav>
+
+    <script src="js/main.js?v=7"></script>
+    <script src="js/stack.js?v=7"></script>
 </body>
 </html>

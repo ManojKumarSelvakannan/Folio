@@ -189,18 +189,3 @@
         margin: 0 auto;
     }
 }
-
-@media (max-width: 620px) {
-    .stack {
-        height: 500px;
-    }
-    .stack-list {
-        top: 58px;
-        width: 126px;
-    }
-    .stack-list a {
-        padding: 6px 9px;
-        gap: 7px;
-        font-size: 0.81rem;
-    }
-}

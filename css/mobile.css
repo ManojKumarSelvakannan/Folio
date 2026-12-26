@@ -1,0 +1,484 @@
+/* PHONES ONLY: every page loads this last, with media="(max-width: 620px)",
+   so nothing in here can change the computer or tablet layout. */
+:root {
+    --bar-height: calc(66px + env(safe-area-inset-bottom, 0px));
+    --page-gap: 20px;
+    --line: #263349;
+}
+
+html {
+    scroll-padding: 76px 0 var(--bar-height);
+}
+
+body {
+    min-height: 100svh;
+    padding-bottom: var(--bar-height);
+}
+
+.only-wide {
+    display: none;
+}
+
+.main-content {
+    padding-block: 1rem 1.4rem;
+}
+
+/* ---------- Bottom bar ---------- */
+.page-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    width: auto;
+    height: var(--bar-height);
+    margin: 0;
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+}
+
+.page-tabs a {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 0;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+.page-tabs a .only-phone {
+    display: inline;
+}
+
+.tab-tile {
+    width: 17px;
+    height: 17px;
+}
+
+.page-tabs a[aria-current] .tab-tile {
+    transform: rotateX(56deg) rotateZ(45deg) translateZ(4px) scale(1.12);
+}
+
+.tab-home {
+    height: 17px;
+    line-height: 17px;
+}
+
+/* ---------- Title row: page name on the left, Resume on the right ---------- */
+.topbar {
+    height: 0; /* sits on top of the title row */
+    border: 0;
+    background: none;
+}
+
+.topbar-inner {
+    min-height: 68px;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.topbar .btn {
+    min-height: 44px;
+    pointer-events: auto;
+    background: #141d30;
+}
+
+.brand,
+.page-band p {
+    display: none;
+}
+
+.page-band {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    height: 68px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.page-band .wrap {
+    width: 100%;
+}
+
+.page-band h1 {
+    font-size: min(27px, 7.3vw);
+}
+
+/* ---------- Home ---------- */
+.hero {
+    height: calc(100svh - var(--bar-height));
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 26px 0;
+}
+
+.hero-role {
+    margin-top: 0.6rem;
+    font-size: 1.12rem;
+}
+
+.hero-text,
+.stack-list,
+.stack-note {
+    display: none;
+}
+
+.hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.7rem;
+    margin: 0.25rem 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.hero-facts b {
+    color: var(--text-main);
+}
+
+.hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.hero-actions .btn {
+    min-height: 50px;
+    padding: 0 0.5rem;
+    border-radius: 11px;
+    font-size: 1rem;
+}
+
+.stack {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    max-width: none;
+}
+
+/* ---------- About ---------- */
+.stats-grid { /* the same facts are on the home page */
+    display: none;
+}
+
+.page-lead {
+    font-size: 1.06rem;
+}
+
+.section-title {
+    margin: 1.6rem 0 0.9rem;
+    padding-bottom: 0.6rem;
+    font-size: 1.25rem;
+}
+
+.row {
+    gap: 0.2rem;
+    padding: 0.9rem 0;
+    border-color: var(--line);
+}
+
+.row h2 {
+    font-size: 1.05rem;
+}
+
+.row p {
+    margin-top: 0.2rem;
+}
+
+.row-side {
+    padding: 0;
+    font-size: 0.92rem;
+}
+
+/* ---------- Skills ---------- */
+.tag-group {
+    gap: 7px;
+    margin-top: 0.4rem;
+}
+
+.tag {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.84rem;
+}
+
+[data-page="skills"] .row {
+    padding: 0.55rem 0;
+}
+
+[data-page="skills"] .row:first-child {
+    padding-top: 0;
+}
+
+[data-page="skills"] .row-side {
+    color: var(--text-main);
+    font: 600 1.05rem/1.2 var(--font-heading);
+}
+
+[data-page="skills"] .row h2 {
+    display: none;
+}
+
+/* ---------- Experience: tap a job to open it (js/experience.js) ---------- */
+[data-page="experience"] .main-content {
+    padding-top: 0;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0.85rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+}
+
+.timeline-item:first-child {
+    border-top: 0;
+}
+
+.timeline-body {
+    display: contents;
+}
+
+.timeline-body::before {
+    content: none;
+}
+
+.timeline-date {
+    grid-row: 1;
+    padding: 0;
+    color: var(--accent);
+}
+
+.timeline-date,
+.company-name,
+.role-title {
+    grid-column: 1;
+    padding-right: 34px;
+}
+
+.company-name {
+    grid-row: 2;
+    font-size: 1.14rem;
+}
+
+.role-title {
+    grid-row: 3;
+    margin: 0.15rem 0 0;
+    font-size: 0.92rem;
+}
+
+.job-toggle { /* covers the date, company, and role */
+    grid-area: 1 / 1 / 4 / 2;
+    display: block;
+    position: relative;
+    margin: -0.85rem 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.job-toggle::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border: solid var(--accent);
+    border-width: 0 2.5px 2.5px 0;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.25s ease;
+}
+
+.job-toggle[aria-expanded="true"]::after {
+    transform: translateY(-20%) rotate(225deg);
+}
+
+ul.bullets {
+    grid-row: 4;
+    margin-top: 0.7rem;
+    color: #c3cddb;
+    font-size: 0.95rem;
+}
+
+.js .timeline-item:not(.open) .bullets,
+.js .timeline-item:not(.open) .tag-group {
+    display: none;
+}
+
+/* ---------- Certifications: one card each, swiped sideways ---------- */
+.cert-tabs,
+.cert-about,
+.copy-id,
+.js .copy-id,
+.cert-paper picture,
+.cert-zoom,
+.medal-shadow,
+.medal .medal-layer,
+.medal .medal-back,
+.medal .medal-shine {
+    display: none;
+}
+
+[data-page="certifications"] .main-content {
+    display: flex;
+    gap: 12px;
+    padding: 1rem 36px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+[data-page="certifications"] .main-content::-webkit-scrollbar {
+    display: none;
+}
+
+.cert-panel,
+.cert-panel[hidden] {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #141d30;
+    text-align: center;
+    scroll-snap-align: center;
+}
+
+.medal-scene {
+    padding: 0;
+    pointer-events: none; /* a sideways swipe moves the cards */
+}
+
+.medal {
+    width: min(190px, 60%);
+}
+
+.medal,
+.js .medal-face {
+    transform: none;
+}
+
+.cert-detail {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-panel.entering .cert-detail {
+    animation: none;
+}
+
+.cert-detail h2 {
+    margin: 0.9rem 0 0.6rem;
+    font-size: 1.2rem;
+}
+
+.cert-facts {
+    justify-content: center;
+    gap: 0.1rem 1.6rem;
+    margin: 0 0 0.6rem;
+}
+
+.cert-facts > div:last-child dt {
+    display: none;
+}
+
+.cert-facts > div:last-child a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.cert-paper {
+    order: 1;
+    margin-top: auto;
+    transform: none;
+    border-radius: 11px;
+    box-shadow: none;
+    background: var(--tile);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.cert-paper:hover,
+.cert-paper:focus-visible {
+    transform: none;
+}
+
+.cert-view {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+}
+
+.swipe-hint {
+    display: block;
+    padding: 0.7rem 0 0.9rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+/* ---------- Contact: the card, then two columns of buttons ---------- */
+.contact-page {
+    display: block;
+    padding-top: 0.25rem;
+}
+
+.contact-stage {
+    height: clamp(190px, 56vw, 300px);
+}
+
+.contact-stage::before {
+    inset: -4% 0;
+}
+
+.contact-card {
+    width: min(88%, 440px);
+}
+
+.card-spin {
+    font-size: 3.03cqw;
+}
+
+.contact-list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 8px;
+}
+
+.contact-choice {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0 9px;
+    min-height: 70px;
+    padding: 8px;
+}
+
+.contact-icon {
+    grid-row: span 2;
+    width: 38px;
+    height: 38px;
+}
+
+.contact-label {
+    align-self: end;
+    line-height: 1.2;
+}
+
+.contact-hint {
+    align-self: start;
+    font-size: 0.74rem;
+    line-height: 1.3;
+}

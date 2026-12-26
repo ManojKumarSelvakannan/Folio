@@ -1,6 +1,7 @@
 // Home page: builds the 3D stack from the links in .stack-list.
 (function () {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const phone = window.matchMedia("(max-width: 620px)"); // same width as css/mobile.css
     const stack = document.querySelector(".stack");
     const rig = stack.querySelector(".stack-tiles");
     const note = stack.querySelector(".stack-note");
@@ -46,9 +47,10 @@
 
     function open(index) {
         current = index;
-        const slide = window.innerWidth < 620 ? 18 : 36;
+        const slide = phone.matches ? 30 : 36;
         tiles.forEach((tile, i) => {
-            const height = ((tiles.length - 1) / 2 - i) * 57 + (i < index ? 34 : i > index ? -14 : 0);
+            const height = ((tiles.length - 1) / 2 - i) * (phone.matches ? 49 : 57) +
+                (i < index ? 34 : i > index ? -14 : 0);
             tile.style.transform = `translateZ(${height}px)` + (i === index ? ` translate(${slide}px, ${-slide}px)` : "");
         });
         links.forEach((link, i) => link.classList.toggle("open", i === index));
@@ -72,10 +74,12 @@
     // ---------- Position, with a gentle sway ----------
     function place(time) {
         const width = stack.clientWidth;
-        const small = width < 420;
+        const height = stack.clientHeight;
         const sway = calm.matches ? 0 : Math.sin(time / 1700) * 3;
-        rig.style.transform = `translate(${-width * (small ? 0.175 : 0.185)}px, -14px) ` +
-            `scale(${small ? 0.66 : Math.min(width / 520, stack.clientHeight / 570) * 0.9}) rotateX(58deg) rotateZ(${45 + sway}deg)`;
+        const spot = phone.matches // phones: centred, as the list beside it is hidden
+            ? `translate(-8px, 4px) scale(${Math.min(width / 415, height / 385, 1.1)})`
+            : `translate(${-width * 0.185}px, -14px) scale(${Math.min(width / 520, height / 570) * 0.9})`;
+        rig.style.transform = `${spot} rotateX(58deg) rotateZ(${45 + sway}deg)`;
     }
 
     let nextStop = performance.now() + 3600;
