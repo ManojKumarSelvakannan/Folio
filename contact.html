@@ -21,33 +21,26 @@
     <!-- Favicon (emoji placeholder; replace with your own file if you like) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
-    <!-- Fonts: Sora (headings), Inter (body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=8">
-    <link rel="stylesheet" href="css/base.css?v=8">
-    <link rel="stylesheet" href="css/components.css?v=8">
-    <link rel="stylesheet" href="css/contact.css?v=8">
-    <link rel="stylesheet" href="css/mobile.css?v=8" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=9">
+    <link rel="stylesheet" href="css/variables.css?v=9">
+    <link rel="stylesheet" href="css/base.css?v=9">
+    <link rel="stylesheet" href="css/components.css?v=9">
+    <link rel="stylesheet" href="css/contact.css?v=9">
+    <link rel="stylesheet" href="css/mobile.css?v=9" media="(max-width: 620px)">
 
     <!-- Continues the animation that started on the previous page -->
     <script>
         document.documentElement.classList.add("js");
         try {
-            const from = sessionStorage.getItem("arriving"); // "tile" or "tab"
+            const from = sessionStorage.getItem("arriving"); // "tile", "tab", "next" or "previous"
             if (from) document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
     </script>
 </head>
 <body data-page="contact">
-    <script src="js/unfold.js?v=8"></script>
+    <script src="js/unfold.js?v=9"></script>
 
     <header class="topbar">
         <div class="topbar-inner">
@@ -129,8 +122,8 @@
         </ul>
     </main>
 
-    <script src="js/contact-art.js?v=8"></script>
-    <script src="js/contact.js?v=8"></script>
-    <script src="js/main.js?v=8"></script>
+    <script src="js/contact-art.js?v=9"></script>
+    <script src="js/contact.js?v=9"></script>
+    <script src="js/main.js?v=9"></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // Moving between pages.
 // From the home page: the tile lifts out and becomes the next page's heading (js/unfold.js).
+// Phones: swiping sideways opens the page before or after this one.
 // From a tab: the highlight slides to the new tab while the page below fades.
 (function () {
     const root = document.documentElement;
@@ -55,7 +56,7 @@
         window.addEventListener("resize", () => { if (!leaving) showThisPage(); });
     }
 
-    function openTab(tab) {
+    function openTab(tab, from = "tab") {
         if (leaving) return;
         if (calm.matches) {
             location.href = tab.href;
@@ -63,9 +64,84 @@
         }
         leaving = true;
         select(tab, true);
-        root.classList.remove("arriving", "from-tile", "from-tab");
+        root.classList.remove("arriving", "from-tile", "from-tab", "from-next", "from-previous");
         root.classList.add("leaving");
-        leave(tab, "tab", 340);
+        leave(tab, from, from === "tab" ? 340 : 180);
+    }
+
+    // ---------- Phones: swipe ----------
+    const phone = window.matchMedia("(max-width: 620px)"); // same width as css/mobile.css
+    const main = document.querySelector("main");
+    let swipe = null;
+
+    // The page a swipe leads to: finger to the left opens the next one, to the right the one before
+    function neighbour(dx) {
+        const pages = [...tabs.querySelectorAll("a")];
+        return pages[pages.findIndex(a => a.dataset.page === document.body.dataset.page) + (dx < 0 ? 1 : -1)];
+    }
+
+    function follow(dx) {
+        main.style.transition = "none";
+        main.style.transform = `translateX(${dx * (neighbour(dx) ? 0.45 : 0.12)}px)`; // barely moves at the first and last page
+    }
+
+    function settle() {
+        main.style.transition = "transform 0.25s ease";
+        main.style.transform = "";
+    }
+
+    function swipeStart(e) {
+        swipe = null;
+        if (leaving || !phone.matches || e.touches.length > 1 || window.visualViewport?.scale > 1.05) return;
+        const { clientX: x, clientY: y } = e.touches[0];
+        if (x < 24 || x > window.innerWidth - 24) return; // the phone's own back and forward swipes
+        if (e.target.closest(".contact-stage, .page-tabs, dialog")) return; // dragging the 3D card spins it
+        swipe = { x, y, dx: 0, time: e.timeStamp, sideways: false, cards: null };
+        if (e.target.closest(".cert-panel")) { // these cards swipe too: change page only past the first or last one
+            swipe.cards = { atStart: main.scrollLeft < 4, atEnd: main.scrollLeft > main.scrollWidth - main.clientWidth - 4 };
+        }
+    }
+
+    function swipeMove(e) {
+        if (!swipe) return;
+        const dx = e.touches[0].clientX - swipe.x;
+        const dy = e.touches[0].clientY - swipe.y;
+        if (!swipe.sideways) {
+            if (Math.hypot(dx, dy) < 10) return;
+            const cardsMove = swipe.cards && !(dx < 0 ? swipe.cards.atEnd : swipe.cards.atStart);
+            if (e.touches.length > 1 || cardsMove || Math.abs(dx) < Math.abs(dy) * 1.5) { // scrolling, not swiping
+                swipe = null;
+                return;
+            }
+            swipe.sideways = true;
+        }
+        swipe.dx = dx;
+        if (!calm.matches) follow(dx);
+    }
+
+    function swipeEnd(e) {
+        if (!swipe?.sideways) return;
+        const { dx, time } = swipe;
+        swipe = null;
+        const far = Math.abs(dx) > window.innerWidth * 0.25;
+        const flick = Math.abs(dx) > 40 && e.timeStamp - time < 300;
+        const tab = e.type === "touchend" && (far || flick) && neighbour(dx);
+        if (!tab) {
+            settle();
+            return;
+        }
+        if (!calm.matches) {
+            main.style.transition = "transform 0.18s ease-in, opacity 0.18s ease-in";
+            main.style.transform = `translateX(${dx < 0 ? -45 : 45}%)`;
+        }
+        openTab(tab, dx < 0 ? "next" : "previous");
+    }
+
+    if (tabs) {
+        document.addEventListener("touchstart", swipeStart, { passive: true });
+        document.addEventListener("touchmove", swipeMove, { passive: true });
+        document.addEventListener("touchend", swipeEnd);
+        document.addEventListener("touchcancel", swipeEnd);
     }
 
     // ---------- Clicks ----------
@@ -86,7 +162,8 @@
         if (!e.persisted) return;
         leaving = false;
         resetTile();
-        root.classList.remove("arriving", "from-tile", "from-tab", "leaving");
+        root.classList.remove("arriving", "from-tile", "from-tab", "from-next", "from-previous", "leaving");
+        main.style.transition = main.style.transform = "";
         if (tabs) showThisPage();
         try { sessionStorage.removeItem("arriving"); } catch {}
     });

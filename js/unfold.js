@@ -48,10 +48,10 @@
         const card = makeCard(tile.dataset.page);
         tile.classList.add("lifted");
         root.classList.add("lifting");
-        card.lastChild.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], 300);
+        card.lastChild.animate([{ opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1 }], 200);
         card.animate([box(from, size * 0.12, lying), box(middle(), 24, facing)],
-            { duration: 300, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
-        setTimeout(done, 300);
+            { duration: 200, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
+        setTimeout(done, 200);
     };
 
     window.resetTile = function () {
@@ -79,7 +79,7 @@
             const light = getComputedStyle(title).color;
             Object.assign(name.style, { left: 0, top: 0, fontSize: large + "px", transform: start });
 
-            const move = { duration: 460, easing: "cubic-bezier(0.45, 0, 0.15, 1)", fill: "both" };
+            const move = { duration: 400, easing: "cubic-bezier(0.45, 0, 0.15, 1)", fill: "both" };
             const landing = card.animate([box(middle(), 24, facing), box(bandBox, 0, flat)], move);
             shade.animate([{ opacity: 0 }, { opacity: 1 }], move);
             name.animate([{ transform: start, color: "#fff" }, { transform: end, color: light }], move);
@@ -87,7 +87,7 @@
             const rows = document.querySelectorAll(".timeline-item, .main-content > :not(.timeline)");
             [...rows].filter(row => row.offsetParent).slice(0, 8).forEach((row, i) => row.animate(
                 [{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }],
-                { duration: 420, delay: 180 + i * 55, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" }));
+                { duration: 420, delay: 120 + i * 45, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" }));
             document.querySelectorAll(".topbar, .page-tabs").forEach(bar => {
                 if (bar.matches(".page-tabs") && getComputedStyle(bar).position === "fixed") return; // phones: the bar stays put
                 bar.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 160, fill: "backwards" });

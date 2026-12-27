@@ -21,33 +21,33 @@
     <!-- Favicon (emoji placeholder; replace with your own file if you like) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
-    <!-- Fonts: Sora (headings), Inter (body) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap">
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <!-- Pages the tiles open: fetched early so they appear without a wait -->
     <link rel="prefetch" href="about.html">
     <link rel="prefetch" href="experience.html">
     <link rel="prefetch" href="skills.html">
     <link rel="prefetch" href="certifications.html">
     <link rel="prefetch" href="contact.html">
+    <link rel="prefetch" href="css/certifications.css?v=9">
+    <link rel="prefetch" href="js/certifications.js?v=9">
+    <link rel="prefetch" href="css/contact.css?v=9">
+    <link rel="prefetch" href="js/contact-art.js?v=9">
+    <link rel="prefetch" href="js/contact.js?v=9">
+    <link rel="prefetch" href="js/experience.js?v=9">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/variables.css?v=8">
-    <link rel="stylesheet" href="css/base.css?v=8">
-    <link rel="stylesheet" href="css/components.css?v=8">
-    <link rel="stylesheet" href="css/stack.css?v=8">
-    <link rel="stylesheet" href="css/mobile.css?v=8" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=9">
+    <link rel="stylesheet" href="css/variables.css?v=9">
+    <link rel="stylesheet" href="css/base.css?v=9">
+    <link rel="stylesheet" href="css/components.css?v=9">
+    <link rel="stylesheet" href="css/stack.css?v=9">
+    <link rel="stylesheet" href="css/mobile.css?v=9" media="(max-width: 620px)">
 
     <!-- Page fade, and old links such as index.html#experience, which now have their own pages -->
     <script>
         document.documentElement.classList.add("js");
-        try { // arriving from the Home tab: fade in
-            if (sessionStorage.getItem("arriving") === "tab") document.documentElement.classList.add("arriving", "from-tab");
+        try { // arriving from the Home tab or a swipe
+            const from = sessionStorage.getItem("arriving");
+            if (from && from !== "tile") document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
         (function () {
@@ -58,7 +58,7 @@
     </script>
 </head>
 <body class="home" data-page="home">
-    <script src="js/unfold.js?v=8"></script>
+    <script src="js/unfold.js?v=9"></script>
 
     <main class="main-content hero">
         <div class="hero-copy">
@@ -98,7 +98,7 @@
         <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
-    <script src="js/main.js?v=8"></script>
-    <script src="js/stack.js?v=8"></script>
+    <script src="js/main.js?v=9"></script>
+    <script src="js/stack.js?v=9"></script>
 </body>
 </html>

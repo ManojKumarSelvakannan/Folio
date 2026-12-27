@@ -69,6 +69,37 @@ body {
     line-height: 17px;
 }
 
+/* ---------- Swiping between pages (js/main.js) ---------- */
+html {
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+}
+
+body {
+    overflow-x: clip; /* a page sliding in from the side must not make the screen wider */
+}
+
+.from-next main {
+    animation: from-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.from-previous main {
+    animation: from-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.from-next .page-band,
+.from-previous .page-band {
+    animation: page-in 0.28s ease backwards;
+}
+
+@keyframes from-right {
+    from { opacity: 0; transform: translateX(35%); }
+}
+
+@keyframes from-left {
+    from { opacity: 0; transform: translateX(-35%); }
+}
+
 /* ---------- Title row: page name on the left, Resume on the right ---------- */
 .topbar {
     height: 0; /* sits on top of the title row */

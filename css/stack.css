@@ -182,7 +182,7 @@
 .stack-list,
 .stack-note,
 .stack::before {
-    transition: opacity 0.26s ease, transform 0.3s ease;
+    transition: opacity 0.18s ease, transform 0.2s ease;
 }
 
 .lifting .hero-copy {
@@ -198,7 +198,7 @@
 
 .lifting .tile {
     opacity: 0;
-    transition: opacity 0.24s ease;
+    transition: opacity 0.16s ease;
 }
 
 .lifting .tile.lifted {
