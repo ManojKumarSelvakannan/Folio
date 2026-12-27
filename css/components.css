@@ -402,33 +402,38 @@ ul.bullets li {
     }
 }
 
-/* From a home page tile: its colour fills the screen, then clears on the next page */
-.flood {
+/* From a home page tile: the tile becomes the next page's heading (js/unfold.js) */
+.tile-card {
     position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: var(--tile-deep);
-    clip-path: circle(0 at var(--x) var(--y));
+    z-index: 9;
+    overflow: hidden;
+    background: var(--tile);
     pointer-events: none;
-    transition: clip-path 0.5s cubic-bezier(0.6, 0, 0.3, 1);
 }
 
-.flood.full {
-    clip-path: circle(150vmax at var(--x) var(--y));
-}
-
-.from-tile body::after {
-    content: "";
-    position: fixed;
+.tile-card div {
+    position: absolute;
     inset: 0;
-    z-index: 50;
-    background: var(--tile-deep);
-    pointer-events: none;
-    animation: clear 0.45s 0.05s ease both;
+    opacity: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--tile) 30%, var(--bg-dark)), var(--bg-dark) 78%);
 }
 
-@keyframes clear {
-    to { opacity: 0; visibility: hidden; }
+.tile-card span {
+    position: absolute;
+    transform-origin: 0 0;
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.unfolding .topbar,
+.unfolding .page-tabs,
+.unfolding .page-band,
+.unfolding main {
+    opacity: 0;
 }
 
 /* From a tab: the bar stays put while the page below it changes */

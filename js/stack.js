@@ -36,7 +36,7 @@
         tile.append(top);
         tile.addEventListener("click", e => {
             if (e.metaKey || e.ctrlKey) window.open(link.href, "_blank", "noopener");
-            else openPage(link, e.clientX, e.clientY);
+            else openPage(link);
         });
         rig.append(tile);
         return tile;

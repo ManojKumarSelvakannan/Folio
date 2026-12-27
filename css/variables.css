@@ -24,4 +24,3 @@
 body { --accent: var(--accent-blue); }
 body[data-page] { --accent: var(--tile-text); }
 
-[data-page] { --tile-deep: color-mix(in srgb, var(--tile) 42%, var(--bg-dark)); }

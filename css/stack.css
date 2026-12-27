@@ -177,6 +177,34 @@
     font-size: 1.05rem;
 }
 
+/* Opening a page: everything but the chosen tile clears away (js/unfold.js) */
+.hero-copy,
+.stack-list,
+.stack-note,
+.stack::before {
+    transition: opacity 0.26s ease, transform 0.3s ease;
+}
+
+.lifting .hero-copy {
+    opacity: 0;
+    transform: translateX(-40px);
+}
+
+.lifting .stack-list,
+.lifting .stack-note,
+.lifting .stack::before {
+    opacity: 0;
+}
+
+.lifting .tile {
+    opacity: 0;
+    transition: opacity 0.24s ease;
+}
+
+.lifting .tile.lifted {
+    visibility: hidden;
+}
+
 @media (max-width: 940px) {
     .hero {
         --stack-height: 570px;

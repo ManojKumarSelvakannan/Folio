@@ -39,6 +39,10 @@ body {
     border-radius: 0;
 }
 
+.unfolding .page-tabs {
+    opacity: 1; /* the bar stays put while the page changes */
+}
+
 .page-tabs a {
     flex-direction: column;
     gap: 5px;

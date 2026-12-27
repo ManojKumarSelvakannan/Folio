@@ -1,5 +1,5 @@
 // Moving between pages.
-// From a home page tile: the tile's colour fills the screen, then clears on the next page.
+// From the home page: the tile lifts out and becomes the next page's heading (js/unfold.js).
 // From a tab: the highlight slides to the new tab while the page below fades.
 (function () {
     const root = document.documentElement;
@@ -15,22 +15,17 @@
     }
 
     // ---------- Home page tiles ----------
-    function openPage(link, x, y) {
+    function openPage(link) {
         if (leaving) return;
-        if (calm.matches) {
+        const tile = document.querySelector(`.tile[data-page="${link.dataset.page}"]`);
+        if (calm.matches || !tile) {
             location.href = link.href;
             return;
         }
         leaving = true;
-        const flood = document.createElement("div");
-        flood.className = "flood";
-        flood.dataset.page = link.dataset.page;
-        flood.style.setProperty("--x", x + "px");
-        flood.style.setProperty("--y", y + "px");
-        document.body.append(flood);
-        flood.getBoundingClientRect(); // start the transition from the small circle
-        flood.classList.add("full");
-        leave(link, "tile", 480);
+        const tab = tabs?.querySelector(`[data-page="${link.dataset.page}"]`);
+        if (tab) select(tab, true); // phones: the bar's highlight moves along
+        liftTile(tile, () => leave(link, "tile", 0));
     }
     window.openPage = openPage;
 
@@ -83,15 +78,14 @@
             openTab(link);
             return;
         }
-        const box = link.getBoundingClientRect();
-        openPage(link, e.clientX || box.left + box.width / 2, e.clientY || box.top + box.height / 2);
+        openPage(link);
     });
 
     // Coming back with the browser's Back button can restore the page mid-animation
     window.addEventListener("pageshow", e => {
         if (!e.persisted) return;
         leaving = false;
-        document.querySelectorAll(".flood").forEach(f => f.remove());
+        resetTile();
         root.classList.remove("arriving", "from-tile", "from-tab", "leaving");
         if (tabs) showThisPage();
         try { sessionStorage.removeItem("arriving"); } catch {}
