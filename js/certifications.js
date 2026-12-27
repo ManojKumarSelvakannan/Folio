@@ -1,8 +1,9 @@
-(function () {
+pageStarts.certifications = function (page) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia("(max-width: 620px)"); // css/mobile.css: swiped cards, still badges
-    const tabs = [...document.querySelectorAll(".cert-tab")];
-    const panels = [...document.querySelectorAll(".cert-panel")];
+    const tabs = [...page.querySelectorAll(".cert-tab")];
+    const panels = [...page.querySelectorAll(".cert-panel")];
+    const main = page.querySelector("main");
     let current = null;
 
     // ---------- 3D badge ----------
@@ -86,13 +87,17 @@
     }
 
     let previous = performance.now();
+    let moving = false;
     function frame(time) {
+        if (!page.awake) { // off screen
+            moving = false;
+            return;
+        }
         const dt = Math.min((time - previous) / 16.7, 3); // same speed on any refresh rate
         previous = time;
         if (current && dt > 0 && !phone.matches) medals.get(current).step(time, dt);
         requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
 
     // ---------- Picking a credential ----------
     function show(id) {
@@ -110,7 +115,11 @@
             else t.removeAttribute("aria-current");
         });
         medals.get(panel).spinIn();
-        if (phone.matches) panel.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+        if (phone.matches) { // bring its card to the middle
+            const card = panel.getBoundingClientRect();
+            const row = main.getBoundingClientRect();
+            main.scrollBy({ left: card.left + card.width / 2 - row.left - row.width / 2, behavior: "instant" });
+        }
     }
 
     tabs.forEach(tab => tab.addEventListener("click", e => {
@@ -119,20 +128,20 @@
         history.replaceState(null, "", tab.hash);
         show(tab.hash.slice(1));
     }));
-    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+    window.addEventListener("hashchange", () => page.awake && show(location.hash.slice(1)));
     show(location.hash.slice(1));
 
     // Arriving on a link to one credential: start at the top, not at the panel
-    if (location.hash) {
+    if (location.hash && document.readyState !== "complete") {
         history.scrollRestoration = "manual";
         window.addEventListener("load", () => requestAnimationFrame(() =>
             window.scrollTo({ top: 0, behavior: "instant" })));
     }
 
     // ---------- Enlarged certificate ----------
-    const dialog = document.querySelector(".cert-dialog");
+    const dialog = page.querySelector(".cert-dialog");
     const large = dialog.querySelector("img");
-    document.querySelectorAll(".cert-paper").forEach(link => link.addEventListener("click", e => {
+    page.querySelectorAll(".cert-paper").forEach(link => link.addEventListener("click", e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         large.src = link.href;
@@ -143,7 +152,7 @@
     dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
 
     // ---------- Copy credential ID ----------
-    document.querySelectorAll(".copy-id").forEach(button => button.addEventListener("click", async () => {
+    page.querySelectorAll(".copy-id").forEach(button => button.addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(button.dataset.id);
             button.textContent = "Copied";
@@ -152,4 +161,12 @@
         }
         setTimeout(() => { button.textContent = "Copy"; }, 1800);
     }));
-})();
+
+    return () => { // the page is on screen
+        if (!phone.matches) medals.get(current).spinIn();
+        if (moving) return;
+        moving = true;
+        previous = performance.now();
+        requestAnimationFrame(frame);
+    };
+};

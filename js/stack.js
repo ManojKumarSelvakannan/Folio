@@ -1,15 +1,15 @@
 // Home page: builds the 3D stack from the links in .stack-list.
-(function () {
+pageStarts.home = function (page) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia("(max-width: 620px)"); // same width as css/mobile.css
-    const stack = document.querySelector(".stack");
+    const stack = page.querySelector(".stack");
     const rig = stack.querySelector(".stack-tiles");
     const note = stack.querySelector(".stack-note");
     const links = [...stack.querySelectorAll(".stack-list a")];
 
     // ---------- Name: letters rise one by one ----------
     let n = 0;
-    document.querySelectorAll(".hero-name > span").forEach(word => {
+    page.querySelectorAll(".hero-name > span").forEach(word => {
         const letters = [...word.textContent].map(letter => {
             const i = document.createElement("i");
             i.style.setProperty("--n", n++);
@@ -57,7 +57,7 @@
         const title = document.createElement("strong");
         title.textContent = links[index].textContent;
         note.replaceChildren(title, links[index].dataset.note);
-        document.documentElement.style.setProperty("--open",
+        page.style.setProperty("--open",
             getComputedStyle(links[index]).getPropertyValue("--tile-text"));
     }
 
@@ -83,17 +83,28 @@
     }
 
     let nextStop = performance.now() + 3600;
+    let moving = false;
     function frame(time) {
-        if (!stack.isConnected) return; // another page has opened in place
+        if (!page.awake) { // off screen
+            moving = false;
+            return;
+        }
         place(time);
         if (touring && time > nextStop) {
             nextStop = time + 3000;
             open((current + 1) % tiles.length);
         }
-        if (!calm.matches) requestAnimationFrame(frame);
+        requestAnimationFrame(frame);
     }
 
     open(1);
-    requestAnimationFrame(frame);
-    window.addEventListener("resize", () => { if (!stack.isConnected) return; open(current); place(performance.now()); });
-})();
+    place(performance.now());
+    window.addEventListener("resize", () => { if (!page.isConnected) return; open(current); place(performance.now()); });
+
+    return () => { // the page is on screen again
+        if (moving || calm.matches) return;
+        moving = true;
+        nextStop = performance.now() + 3600;
+        requestAnimationFrame(frame);
+    };
+};

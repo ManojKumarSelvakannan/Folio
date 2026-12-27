@@ -22,28 +22,32 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/fonts.css?v=10">
-    <link rel="stylesheet" href="css/variables.css?v=10">
-    <link rel="stylesheet" href="css/base.css?v=10">
-    <link rel="stylesheet" href="css/components.css?v=10">
-    <link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=11">
+    <link rel="stylesheet" href="css/variables.css?v=11">
+    <link rel="stylesheet" href="css/base.css?v=11">
+    <link rel="stylesheet" href="css/components.css?v=11">
+    <link rel="stylesheet" href="css/stack.css?v=11">
+    <link rel="stylesheet" href="css/certifications.css?v=11">
+    <link rel="stylesheet" href="css/contact.css?v=11">
+    <link rel="stylesheet" href="css/mobile.css?v=11" media="(max-width: 620px)">
 
     <!-- Continues the animation that started on the previous page -->
     <script>
         document.documentElement.classList.add("js");
         try {
-            const from = sessionStorage.getItem("arriving"); // "tile", "tab", "next" or "previous"
+            const from = sessionStorage.getItem("arriving"); // "tile" or "tab"
             if (from) document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
     </script>
 </head>
-<body data-page="skills">
-    <script src="js/unfold.js?v=10"></script>
+<body>
+    <script src="js/unfold.js?v=11"></script>
 
+    <!-- The frame: the same on every page, and it stays while pages change (js/main.js) -->
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="index.html" class="brand">
+            <a href="index.html" data-page="home" class="brand">
                 <span class="brand-mark" aria-hidden="true">MK</span>
                 <span>Manoj Kumar</span>
             </a>
@@ -62,65 +66,72 @@
         <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
-    <div class="page-band">
-        <div class="wrap">
-            <h1>Skills</h1>
-            <p>What I work with on the Salesforce platform.</p>
+    <div class="page" data-page="skills">
+        <div class="page-band">
+            <div class="wrap">
+                <h1>Skills</h1>
+                <p>What I work with on the Salesforce platform.</p>
+            </div>
         </div>
+
+        <main class="main-content">
+            <section class="row">
+                <div class="row-side">Development</div>
+                <div>
+                    <h2>Code on the platform</h2>
+                    <div class="tag-group">
+                        <span class="tag">Apex Triggers & Classes</span>
+                        <span class="tag">Lightning Web Components (LWC)</span>
+                        <span class="tag">SOQL / SOSL</span>
+                    </div>
+                </div>
+            </section>
+            <section class="row">
+                <div class="row-side">Automation</div>
+                <div>
+                    <h2>Work that runs itself</h2>
+                    <div class="tag-group">
+                        <span class="tag">Salesforce Flows</span>
+                    </div>
+                </div>
+            </section>
+            <section class="row">
+                <div class="row-side">Integration</div>
+                <div>
+                    <h2>Connected systems</h2>
+                    <div class="tag-group">
+                        <span class="tag">REST / SOAP APIs</span>
+                    </div>
+                </div>
+            </section>
+            <section class="row">
+                <div class="row-side">Administration</div>
+                <div>
+                    <h2>Access, data, and sites</h2>
+                    <div class="tag-group">
+                        <span class="tag">Security & Roles</span>
+                        <span class="tag">Data Loader</span>
+                        <span class="tag">Experience Cloud</span>
+                    </div>
+                </div>
+            </section>
+            <section class="row">
+                <div class="row-side">Delivery</div>
+                <div>
+                    <h2>How I work</h2>
+                    <div class="tag-group">
+                        <span class="tag">Agile / Scrum</span>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 
-    <main class="main-content">
-        <section class="row">
-            <div class="row-side">Development</div>
-            <div>
-                <h2>Code on the platform</h2>
-                <div class="tag-group">
-                    <span class="tag">Apex Triggers & Classes</span>
-                    <span class="tag">Lightning Web Components (LWC)</span>
-                    <span class="tag">SOQL / SOSL</span>
-                </div>
-            </div>
-        </section>
-        <section class="row">
-            <div class="row-side">Automation</div>
-            <div>
-                <h2>Work that runs itself</h2>
-                <div class="tag-group">
-                    <span class="tag">Salesforce Flows</span>
-                </div>
-            </div>
-        </section>
-        <section class="row">
-            <div class="row-side">Integration</div>
-            <div>
-                <h2>Connected systems</h2>
-                <div class="tag-group">
-                    <span class="tag">REST / SOAP APIs</span>
-                </div>
-            </div>
-        </section>
-        <section class="row">
-            <div class="row-side">Administration</div>
-            <div>
-                <h2>Access, data, and sites</h2>
-                <div class="tag-group">
-                    <span class="tag">Security & Roles</span>
-                    <span class="tag">Data Loader</span>
-                    <span class="tag">Experience Cloud</span>
-                </div>
-            </div>
-        </section>
-        <section class="row">
-            <div class="row-side">Delivery</div>
-            <div>
-                <h2>How I work</h2>
-                <div class="tag-group">
-                    <span class="tag">Agile / Scrum</span>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <script src="js/main.js?v=10"></script>
+    <script src="js/stack.js?v=11"></script>
+    <script src="js/experience.js?v=11"></script>
+    <script src="js/certifications.js?v=11"></script>
+    <script src="js/contact-art.js?v=11"></script>
+    <script src="js/contact.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>

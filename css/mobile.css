@@ -39,6 +39,10 @@ body {
     border-radius: 0;
 }
 
+.home .page-tabs {
+    display: grid;
+}
+
 .unfolding .page-tabs {
     opacity: 1; /* the bar stays put while the page changes */
 }
@@ -76,28 +80,30 @@ html {
 }
 
 body {
-    overflow-x: clip; /* a page sliding in from the side must not make the screen wider */
+    overflow-x: clip;
 }
 
-.from-next main {
-    animation: from-right 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+.page {
+    touch-action: pan-y pinch-zoom; /* sideways movement is handled by js/main.js */
+    will-change: transform;
 }
 
-.from-previous main {
-    animation: from-left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+.page.parked { /* the pages before and after this one wait just off the screen */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100svh - var(--bar-height));
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.from-next .page-band,
-.from-previous .page-band {
-    animation: page-in 0.28s ease backwards;
+.topbar {
+    transition: opacity 0.15s ease;
 }
 
-@keyframes from-right {
-    from { opacity: 0; transform: translateX(35%); }
-}
-
-@keyframes from-left {
-    from { opacity: 0; transform: translateX(-35%); }
+.to-home .topbar {
+    opacity: 0;
 }
 
 /* ---------- Title row: page name on the left, Resume on the right ---------- */

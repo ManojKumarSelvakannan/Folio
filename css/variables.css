@@ -22,5 +22,5 @@
 [data-page="contact"]        { --tile: #c42c6c; --tile-side: #881c4a; --tile-text: #f56ba4; --tile-light: #f784b1; }
 
 body { --accent: var(--accent-blue); }
-body[data-page] { --accent: var(--tile-text); }
+.page { --accent: var(--tile-text); }
 

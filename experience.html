@@ -22,28 +22,32 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/fonts.css?v=10">
-    <link rel="stylesheet" href="css/variables.css?v=10">
-    <link rel="stylesheet" href="css/base.css?v=10">
-    <link rel="stylesheet" href="css/components.css?v=10">
-    <link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=11">
+    <link rel="stylesheet" href="css/variables.css?v=11">
+    <link rel="stylesheet" href="css/base.css?v=11">
+    <link rel="stylesheet" href="css/components.css?v=11">
+    <link rel="stylesheet" href="css/stack.css?v=11">
+    <link rel="stylesheet" href="css/certifications.css?v=11">
+    <link rel="stylesheet" href="css/contact.css?v=11">
+    <link rel="stylesheet" href="css/mobile.css?v=11" media="(max-width: 620px)">
 
     <!-- Continues the animation that started on the previous page -->
     <script>
         document.documentElement.classList.add("js");
         try {
-            const from = sessionStorage.getItem("arriving"); // "tile", "tab", "next" or "previous"
+            const from = sessionStorage.getItem("arriving"); // "tile" or "tab"
             if (from) document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
     </script>
 </head>
-<body data-page="experience">
-    <script src="js/unfold.js?v=10"></script>
+<body>
+    <script src="js/unfold.js?v=11"></script>
 
+    <!-- The frame: the same on every page, and it stays while pages change (js/main.js) -->
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="index.html" class="brand">
+            <a href="index.html" data-page="home" class="brand">
                 <span class="brand-mark" aria-hidden="true">MK</span>
                 <span>Manoj Kumar</span>
             </a>
@@ -62,101 +66,107 @@
         <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
-    <div class="page-band">
-        <div class="wrap">
-            <h1>Experience</h1>
-            <p>Four roles, from consulting to client support.</p>
+    <div class="page" data-page="experience">
+        <div class="page-band">
+            <div class="wrap">
+                <h1>Experience</h1>
+                <p>Four roles, from consulting to client support.</p>
+            </div>
         </div>
+
+        <main class="main-content">
+            <ol class="timeline">
+                <!-- 1. Maxval Group -->
+                <li class="timeline-item current open">
+                    <div class="timeline-date">Apr 2026 – Present</div>
+                    <div class="timeline-body">
+                        <h2 class="company-name">Maxval Group</h2>
+                        <p class="role-title">Salesforce Administrator & Developer</p>
+                        <ul class="bullets">
+                            <li>Own end-to-end ticket lifecycle in an IP domain environment, diagnosing root causes and communicating fix timelines directly to clients within SLA.</li>
+                            <li>Resolve complex Apex and LWC defects, debug Flow failures, and fix API integrations across client orgs.</li>
+                            <li>Develop, test, and validate Apex and LWC code in Partial Sandbox environments prior to production deployment.</li>
+                        </ul>
+                        <div class="tag-group">
+                            <span class="tag">Apex</span>
+                            <span class="tag">LWC</span>
+                            <span class="tag">SLA Triage</span>
+                            <span class="tag">Partial Sandbox</span>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 2. OTS Astracon -->
+                <li class="timeline-item">
+                    <div class="timeline-date">Apr 2025 – Jan 2026</div>
+                    <div class="timeline-body">
+                        <h2 class="company-name">OTS Astracon</h2>
+                        <p class="role-title">Salesforce Administrator & Developer (Freelance)</p>
+                        <ul class="bullets">
+                            <li>Overhauled Role Hierarchy and Permission Sets to restrict sensitive financial data access to HR and Accounting teams.</li>
+                            <li>Cleansed and deduplicated thousands of records using Data Loader, boosting outreach accuracy and performance.</li>
+                            <li>Configured Scheduled Flows to monitor stagnant cargo updates, triggering automated alerts to dispatchers.</li>
+                            <li>Built LWC components and tailored page layouts to streamline dispatcher workflows within Sales Cloud.</li>
+                        </ul>
+                        <div class="tag-group">
+                            <span class="tag">Scheduled Flows</span>
+                            <span class="tag">Experience Cloud</span>
+                            <span class="tag">Data Loader</span>
+                            <span class="tag">LWC</span>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 3. Virtusa Consulting Services -->
+                <li class="timeline-item">
+                    <div class="timeline-date">Jan 2023 – Feb 2025</div>
+                    <div class="timeline-body">
+                        <h2 class="company-name">Virtusa Consulting Services</h2>
+                        <p class="role-title">Salesforce Administrator & Consultant</p>
+                        <ul class="bullets">
+                            <li>Provided day-to-day Salesforce administration and user support, triaging tickets and resolving issues within strict SLAs.</li>
+                            <li>Configured custom objects, fields, validation rules, and multi-step Flows for Opportunity and Quote workflows.</li>
+                            <li>Developed Apex Triggers for automated lead assignment, opportunity creation, and custom workflow execution.</li>
+                            <li>Integrated Salesforce with external systems via REST API for streamlined quote processing and real-time data sync.</li>
+                            <li>Built and maintained Experience Cloud sites with custom branded layouts and access controls.</li>
+                        </ul>
+                        <div class="tag-group">
+                            <span class="tag">Apex Triggers</span>
+                            <span class="tag">REST API</span>
+                            <span class="tag">Flows</span>
+                            <span class="tag">Experience Cloud</span>
+                            <span class="tag">SLA Triage</span>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- 4. Seven Hills Technologies -->
+                <li class="timeline-item">
+                    <div class="timeline-date">Feb 2022 – Jan 2023</div>
+                    <div class="timeline-body">
+                        <h2 class="company-name">Seven Hills Technologies</h2>
+                        <p class="role-title">Salesforce Administrator & Consultant</p>
+                        <ul class="bullets">
+                            <li>Implemented 30+ automation rules using Flows and Process Builder, reducing manual admin effort by 50%.</li>
+                            <li>Configured multi-level approval workflows for deal desk leadership, expediting decision-making by 40%.</li>
+                            <li>Supported Batch Apex development for bulk record updates and executed seamless data migrations.</li>
+                        </ul>
+                        <div class="tag-group">
+                            <span class="tag">Process Builder</span>
+                            <span class="tag">Batch Apex</span>
+                            <span class="tag">Approval Workflows</span>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </main>
     </div>
 
-    <main class="main-content">
-        <ol class="timeline">
-            <!-- 1. Maxval Group -->
-            <li class="timeline-item current open">
-                <div class="timeline-date">Apr 2026 – Present</div>
-                <div class="timeline-body">
-                    <h2 class="company-name">Maxval Group</h2>
-                    <p class="role-title">Salesforce Administrator & Developer</p>
-                    <ul class="bullets">
-                        <li>Own end-to-end ticket lifecycle in an IP domain environment, diagnosing root causes and communicating fix timelines directly to clients within SLA.</li>
-                        <li>Resolve complex Apex and LWC defects, debug Flow failures, and fix API integrations across client orgs.</li>
-                        <li>Develop, test, and validate Apex and LWC code in Partial Sandbox environments prior to production deployment.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Apex</span>
-                        <span class="tag">LWC</span>
-                        <span class="tag">SLA Triage</span>
-                        <span class="tag">Partial Sandbox</span>
-                    </div>
-                </div>
-            </li>
-
-            <!-- 2. OTS Astracon -->
-            <li class="timeline-item">
-                <div class="timeline-date">Apr 2025 – Jan 2026</div>
-                <div class="timeline-body">
-                    <h2 class="company-name">OTS Astracon</h2>
-                    <p class="role-title">Salesforce Administrator & Developer (Freelance)</p>
-                    <ul class="bullets">
-                        <li>Overhauled Role Hierarchy and Permission Sets to restrict sensitive financial data access to HR and Accounting teams.</li>
-                        <li>Cleansed and deduplicated thousands of records using Data Loader, boosting outreach accuracy and performance.</li>
-                        <li>Configured Scheduled Flows to monitor stagnant cargo updates, triggering automated alerts to dispatchers.</li>
-                        <li>Built LWC components and tailored page layouts to streamline dispatcher workflows within Sales Cloud.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Scheduled Flows</span>
-                        <span class="tag">Experience Cloud</span>
-                        <span class="tag">Data Loader</span>
-                        <span class="tag">LWC</span>
-                    </div>
-                </div>
-            </li>
-
-            <!-- 3. Virtusa Consulting Services -->
-            <li class="timeline-item">
-                <div class="timeline-date">Jan 2023 – Feb 2025</div>
-                <div class="timeline-body">
-                    <h2 class="company-name">Virtusa Consulting Services</h2>
-                    <p class="role-title">Salesforce Administrator & Consultant</p>
-                    <ul class="bullets">
-                        <li>Provided day-to-day Salesforce administration and user support, triaging tickets and resolving issues within strict SLAs.</li>
-                        <li>Configured custom objects, fields, validation rules, and multi-step Flows for Opportunity and Quote workflows.</li>
-                        <li>Developed Apex Triggers for automated lead assignment, opportunity creation, and custom workflow execution.</li>
-                        <li>Integrated Salesforce with external systems via REST API for streamlined quote processing and real-time data sync.</li>
-                        <li>Built and maintained Experience Cloud sites with custom branded layouts and access controls.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Apex Triggers</span>
-                        <span class="tag">REST API</span>
-                        <span class="tag">Flows</span>
-                        <span class="tag">Experience Cloud</span>
-                        <span class="tag">SLA Triage</span>
-                    </div>
-                </div>
-            </li>
-
-            <!-- 4. Seven Hills Technologies -->
-            <li class="timeline-item">
-                <div class="timeline-date">Feb 2022 – Jan 2023</div>
-                <div class="timeline-body">
-                    <h2 class="company-name">Seven Hills Technologies</h2>
-                    <p class="role-title">Salesforce Administrator & Consultant</p>
-                    <ul class="bullets">
-                        <li>Implemented 30+ automation rules using Flows and Process Builder, reducing manual admin effort by 50%.</li>
-                        <li>Configured multi-level approval workflows for deal desk leadership, expediting decision-making by 40%.</li>
-                        <li>Supported Batch Apex development for bulk record updates and executed seamless data migrations.</li>
-                    </ul>
-                    <div class="tag-group">
-                        <span class="tag">Process Builder</span>
-                        <span class="tag">Batch Apex</span>
-                        <span class="tag">Approval Workflows</span>
-                    </div>
-                </div>
-            </li>
-        </ol>
-    </main>
-
-    <script src="js/experience.js?v=10"></script>
-    <script src="js/main.js?v=10"></script>
+    <script src="js/stack.js?v=11"></script>
+    <script src="js/experience.js?v=11"></script>
+    <script src="js/certifications.js?v=11"></script>
+    <script src="js/contact-art.js?v=11"></script>
+    <script src="js/contact.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>

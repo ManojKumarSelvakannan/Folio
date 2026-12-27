@@ -22,29 +22,32 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/fonts.css?v=10">
-    <link rel="stylesheet" href="css/variables.css?v=10">
-    <link rel="stylesheet" href="css/base.css?v=10">
-    <link rel="stylesheet" href="css/components.css?v=10">
-    <link rel="stylesheet" href="css/certifications.css?v=10">
-    <link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=11">
+    <link rel="stylesheet" href="css/variables.css?v=11">
+    <link rel="stylesheet" href="css/base.css?v=11">
+    <link rel="stylesheet" href="css/components.css?v=11">
+    <link rel="stylesheet" href="css/stack.css?v=11">
+    <link rel="stylesheet" href="css/certifications.css?v=11">
+    <link rel="stylesheet" href="css/contact.css?v=11">
+    <link rel="stylesheet" href="css/mobile.css?v=11" media="(max-width: 620px)">
 
     <!-- Continues the animation that started on the previous page -->
     <script>
         document.documentElement.classList.add("js");
         try {
-            const from = sessionStorage.getItem("arriving"); // "tile", "tab", "next" or "previous"
+            const from = sessionStorage.getItem("arriving"); // "tile" or "tab"
             if (from) document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
         } catch {}
     </script>
 </head>
-<body data-page="certifications">
-    <script src="js/unfold.js?v=10"></script>
+<body>
+    <script src="js/unfold.js?v=11"></script>
 
+    <!-- The frame: the same on every page, and it stays while pages change (js/main.js) -->
     <header class="topbar">
         <div class="topbar-inner">
-            <a href="index.html" class="brand">
+            <a href="index.html" data-page="home" class="brand">
                 <span class="brand-mark" aria-hidden="true">MK</span>
                 <span>Manoj Kumar</span>
             </a>
@@ -63,118 +66,124 @@
         <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
-    <div class="page-band">
-        <div class="wrap">
-            <h1>Certifications</h1>
-            <p>Pick a credential. Drag its badge to spin it, or open the certificate.</p>
+    <div class="page" data-page="certifications">
+        <div class="page-band">
+            <div class="wrap">
+                <h1>Certifications</h1>
+                <p>Pick a credential. Drag its badge to spin it, or open the certificate.</p>
+            </div>
         </div>
+
+        <main class="main-content">
+            <nav class="cert-tabs" aria-label="Certifications">
+                <a class="cert-tab" id="tab-platform-developer" href="#platform-developer">
+                    <img src="images/certs/badge-platform-developer.png" width="640" height="627" alt="">
+                    <span><strong>Platform Developer</strong><small>Dec 2026</small></span>
+                </a>
+                <a class="cert-tab" id="tab-administrator" href="#administrator">
+                    <img src="images/certs/badge-administrator.png" width="640" height="627" alt="">
+                    <span><strong>Administrator</strong><small>Mar 2025</small></span>
+                </a>
+                <a class="cert-tab" id="tab-ai-associate" href="#ai-associate">
+                    <img src="images/certs/badge-ai-associate.png" width="640" height="627" alt="">
+                    <span><strong>AI Associate</strong><small>Mar 2025</small></span>
+                </a>
+            </nav>
+
+            <section class="cert-panel" id="platform-developer" aria-labelledby="name-platform-developer" style="--glow: #8f9bf0">
+                <div class="medal-scene">
+                    <div class="medal">
+                        <img class="medal-face" src="images/certs/badge-platform-developer.png" width="640" height="627" alt="Salesforce Certified Platform Developer badge" draggable="false">
+                    </div>
+                    <div class="medal-shadow" aria-hidden="true"></div>
+                </div>
+
+                <div class="cert-detail">
+                    <a class="cert-paper" href="images/certs/certificate-platform-developer.jpg" aria-label="Enlarge the Platform Developer certificate">
+                        <picture>
+                            <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
+                            <img src="images/certs/certificate-platform-developer.jpg" width="1600" height="900" alt="Platform Developer certificate presented to Manoj Kumar Selvakannan, issued December 18, 2026">
+                        </picture>
+                        <span class="cert-view only-phone">View certificate</span>
+                        <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                    </a>
+                    <h2 id="name-platform-developer">Salesforce Certified Platform Developer</h2>
+                    <p class="cert-about">Building custom business logic and interfaces on the Salesforce platform with Apex, SOQL, and Lightning components.</p>
+                    <dl class="cert-facts">
+                        <div><dt>Issued</dt><dd>December 18, 2026</dd></div>
+                        <div><dt>Credential ID</dt><dd>8528565 <button type="button" class="copy-id" data-id="8528565">Copy</button></dd></div>
+                        <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="cert-panel" id="administrator" aria-labelledby="name-administrator" style="--glow: #38bdf8">
+                <div class="medal-scene">
+                    <div class="medal">
+                        <img class="medal-face" src="images/certs/badge-administrator.png" width="640" height="627" alt="Salesforce Certified Administrator badge" draggable="false">
+                    </div>
+                    <div class="medal-shadow" aria-hidden="true"></div>
+                </div>
+
+                <div class="cert-detail">
+                    <a class="cert-paper" href="images/certs/certificate-administrator.jpg" aria-label="Enlarge the Administrator certificate">
+                        <picture>
+                            <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
+                            <img src="images/certs/certificate-administrator.jpg" width="1600" height="900" alt="Administrator certificate presented to Manoj Kumar Selvakannan, issued March 17, 2025">
+                        </picture>
+                        <span class="cert-view only-phone">View certificate</span>
+                        <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                    </a>
+                    <h2 id="name-administrator">Salesforce Certified Administrator</h2>
+                    <p class="cert-about">Configuring and maintaining Salesforce: users, security, data, automation, and reporting.</p>
+                    <dl class="cert-facts">
+                        <div><dt>Issued</dt><dd>March 17, 2025</dd></div>
+                        <div><dt>Credential ID</dt><dd>5902495 <button type="button" class="copy-id" data-id="5902495">Copy</button></dd></div>
+                        <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="cert-panel" id="ai-associate" aria-labelledby="name-ai-associate" style="--glow: #0d9ddb">
+                <div class="medal-scene">
+                    <div class="medal">
+                        <img class="medal-face" src="images/certs/badge-ai-associate.png" width="640" height="627" alt="Salesforce Certified AI Associate badge" draggable="false">
+                    </div>
+                    <div class="medal-shadow" aria-hidden="true"></div>
+                </div>
+
+                <div class="cert-detail">
+                    <a class="cert-paper" href="images/certs/certificate-ai-associate.jpg" aria-label="Enlarge the AI Associate certificate">
+                        <picture>
+                            <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
+                            <img src="images/certs/certificate-ai-associate.jpg" width="1600" height="900" alt="AI Associate certificate presented to Manoj Kumar Selvakannan, issued March 26, 2025">
+                        </picture>
+                        <span class="cert-view only-phone">View certificate</span>
+                        <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+                    </a>
+                    <h2 id="name-ai-associate">Salesforce Certified AI Associate</h2>
+                    <p class="cert-about">AI fundamentals, ethics, and data quality in a CRM. Salesforce has since retired this exam, so the badge carries a Retired mark.</p>
+                    <dl class="cert-facts">
+                        <div><dt>Issued</dt><dd>March 26, 2025</dd></div>
+                        <div><dt>Credential ID</dt><dd>5941908 <button type="button" class="copy-id" data-id="5941908">Copy</button></dd></div>
+                        <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
+                    </dl>
+                </div>
+            </section>
+        </main>
+        <p class="swipe-hint only-phone">Swipe to see all three</p>
+
+        <dialog class="cert-dialog" aria-label="Certificate">
+            <button type="button" class="cert-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <img src="data:," alt="">
+        </dialog>
     </div>
 
-    <main class="main-content">
-        <nav class="cert-tabs" aria-label="Certifications">
-            <a class="cert-tab" id="tab-platform-developer" href="#platform-developer">
-                <img src="images/certs/badge-platform-developer.png" width="640" height="627" alt="">
-                <span><strong>Platform Developer</strong><small>Dec 2026</small></span>
-            </a>
-            <a class="cert-tab" id="tab-administrator" href="#administrator">
-                <img src="images/certs/badge-administrator.png" width="640" height="627" alt="">
-                <span><strong>Administrator</strong><small>Mar 2025</small></span>
-            </a>
-            <a class="cert-tab" id="tab-ai-associate" href="#ai-associate">
-                <img src="images/certs/badge-ai-associate.png" width="640" height="627" alt="">
-                <span><strong>AI Associate</strong><small>Mar 2025</small></span>
-            </a>
-        </nav>
-
-        <section class="cert-panel" id="platform-developer" aria-labelledby="name-platform-developer" style="--glow: #8f9bf0">
-            <div class="medal-scene">
-                <div class="medal">
-                    <img class="medal-face" src="images/certs/badge-platform-developer.png" width="640" height="627" alt="Salesforce Certified Platform Developer badge" draggable="false">
-                </div>
-                <div class="medal-shadow" aria-hidden="true"></div>
-            </div>
-
-            <div class="cert-detail">
-                <a class="cert-paper" href="images/certs/certificate-platform-developer.jpg" aria-label="Enlarge the Platform Developer certificate">
-                    <picture>
-                        <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
-                        <img src="images/certs/certificate-platform-developer.jpg" width="1600" height="900" alt="Platform Developer certificate presented to Manoj Kumar Selvakannan, issued December 18, 2026">
-                    </picture>
-                    <span class="cert-view only-phone">View certificate</span>
-                    <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-                </a>
-                <h2 id="name-platform-developer">Salesforce Certified Platform Developer</h2>
-                <p class="cert-about">Building custom business logic and interfaces on the Salesforce platform with Apex, SOQL, and Lightning components.</p>
-                <dl class="cert-facts">
-                    <div><dt>Issued</dt><dd>December 18, 2026</dd></div>
-                    <div><dt>Credential ID</dt><dd>8528565 <button type="button" class="copy-id" data-id="8528565">Copy</button></dd></div>
-                    <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
-                </dl>
-            </div>
-        </section>
-
-        <section class="cert-panel" id="administrator" aria-labelledby="name-administrator" style="--glow: #38bdf8">
-            <div class="medal-scene">
-                <div class="medal">
-                    <img class="medal-face" src="images/certs/badge-administrator.png" width="640" height="627" alt="Salesforce Certified Administrator badge" draggable="false">
-                </div>
-                <div class="medal-shadow" aria-hidden="true"></div>
-            </div>
-
-            <div class="cert-detail">
-                <a class="cert-paper" href="images/certs/certificate-administrator.jpg" aria-label="Enlarge the Administrator certificate">
-                    <picture>
-                        <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
-                        <img src="images/certs/certificate-administrator.jpg" width="1600" height="900" alt="Administrator certificate presented to Manoj Kumar Selvakannan, issued March 17, 2025">
-                    </picture>
-                    <span class="cert-view only-phone">View certificate</span>
-                    <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-                </a>
-                <h2 id="name-administrator">Salesforce Certified Administrator</h2>
-                <p class="cert-about">Configuring and maintaining Salesforce: users, security, data, automation, and reporting.</p>
-                <dl class="cert-facts">
-                    <div><dt>Issued</dt><dd>March 17, 2025</dd></div>
-                    <div><dt>Credential ID</dt><dd>5902495 <button type="button" class="copy-id" data-id="5902495">Copy</button></dd></div>
-                    <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
-                </dl>
-            </div>
-        </section>
-
-        <section class="cert-panel" id="ai-associate" aria-labelledby="name-ai-associate" style="--glow: #0d9ddb">
-            <div class="medal-scene">
-                <div class="medal">
-                    <img class="medal-face" src="images/certs/badge-ai-associate.png" width="640" height="627" alt="Salesforce Certified AI Associate badge" draggable="false">
-                </div>
-                <div class="medal-shadow" aria-hidden="true"></div>
-            </div>
-
-            <div class="cert-detail">
-                <a class="cert-paper" href="images/certs/certificate-ai-associate.jpg" aria-label="Enlarge the AI Associate certificate">
-                    <picture>
-                        <source media="(max-width: 620px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><!-- phones load the certificate only when it is opened -->
-                        <img src="images/certs/certificate-ai-associate.jpg" width="1600" height="900" alt="AI Associate certificate presented to Manoj Kumar Selvakannan, issued March 26, 2025">
-                    </picture>
-                    <span class="cert-view only-phone">View certificate</span>
-                    <span class="cert-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
-                </a>
-                <h2 id="name-ai-associate">Salesforce Certified AI Associate</h2>
-                <p class="cert-about">AI fundamentals, ethics, and data quality in a CRM. Salesforce has since retired this exam, so the badge carries a Retired mark.</p>
-                <dl class="cert-facts">
-                    <div><dt>Issued</dt><dd>March 26, 2025</dd></div>
-                    <div><dt>Credential ID</dt><dd>5941908 <button type="button" class="copy-id" data-id="5941908">Copy</button></dd></div>
-                    <div><dt>Verification</dt><dd><a href="https://sforce.co/verifycerts" target="_blank" rel="noopener noreferrer">Verify with Salesforce</a></dd></div>
-                </dl>
-            </div>
-        </section>
-    </main>
-    <p class="swipe-hint only-phone">Swipe to see all three</p>
-
-    <dialog class="cert-dialog" aria-label="Certificate">
-        <button type="button" class="cert-close" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
-        <img src="data:," alt="">
-    </dialog>
-
-    <script src="js/certifications.js?v=10"></script>
-    <script src="js/main.js?v=10"></script>
+    <script src="js/stack.js?v=11"></script>
+    <script src="js/experience.js?v=11"></script>
+    <script src="js/certifications.js?v=11"></script>
+    <script src="js/contact-art.js?v=11"></script>
+    <script src="js/contact.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>

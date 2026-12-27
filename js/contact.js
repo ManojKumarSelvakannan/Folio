@@ -1,8 +1,8 @@
 // Contact page: a 3D card that spins to a picture of whichever contact button is chosen.
-(function () {
+pageStarts.contact = function (page) {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const stage = document.querySelector(".contact-stage");
-    const choices = [...document.querySelectorAll(".contact-choice")];
+    const stage = page.querySelector(".contact-stage");
+    const choices = [...page.querySelectorAll(".contact-choice")];
 
     // ---------- Build the card ----------
     const spin = document.createElement("div");
@@ -18,7 +18,7 @@
     front.className = "card-side";
     back.className = "card-side back";
     spin.append(front, back);
-    document.querySelector(".contact-card").append(spin);
+    page.querySelector(".contact-card").append(spin);
 
     function draw(side, index) {
         if (side.shows === index) return;
@@ -59,7 +59,7 @@
         touring = false;
         choose(index);
     }
-    const list = document.querySelector(".contact-list");
+    const list = page.querySelector(".contact-list");
     list.addEventListener("pointerover", takeOver);
     list.addEventListener("focusin", takeOver);
 
@@ -106,7 +106,12 @@
 
     let previous = performance.now();
     let nextStop = previous + 4000;
+    let moving = false;
     function frame(time) {
+        if (!page.awake) { // off screen
+            moving = false;
+            return;
+        }
         const dt = Math.min((time - previous) / 16.7, 3); // same speed on any refresh rate
         previous = time;
         if (touring && time > nextStop) {
@@ -126,5 +131,12 @@
     draw(back, 0);
     mark();
     place();
-    if (!calm.matches) requestAnimationFrame(frame);
-})();
+
+    return () => { // the page is on screen
+        if (moving || calm.matches) return;
+        moving = true;
+        previous = performance.now();
+        nextStop = previous + 4000;
+        requestAnimationFrame(frame);
+    };
+};

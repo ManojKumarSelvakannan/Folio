@@ -155,6 +155,12 @@
     display: none;
 }
 
+/* The home page has no bar at the top */
+.home .topbar,
+.home .page-tabs {
+    display: none;
+}
+
 /* Coloured page heading */
 .wrap {
     max-width: var(--page-width);

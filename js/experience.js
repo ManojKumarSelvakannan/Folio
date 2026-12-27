@@ -1,7 +1,7 @@
 // Phones: tap a job to open it, one at a time. css/mobile.css shows these buttons and folds the
 // other jobs away; on wider screens the buttons are hidden and every job is always open.
-(function () {
-    const jobs = [...document.querySelectorAll(".timeline-item")];
+pageStarts.experience = function (page) {
+    const jobs = [...page.querySelectorAll(".timeline-item")];
 
     function open(job) {
         jobs.forEach(j => {
@@ -24,4 +24,4 @@
         });
         job.append(button);
     });
-})();
+};

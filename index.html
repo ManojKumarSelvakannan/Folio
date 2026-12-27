@@ -21,32 +21,23 @@
     <!-- Favicon (emoji placeholder; replace with your own file if you like) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☁️</text></svg>">
 
-    <!-- Pages the tiles open: fetched early so they appear without a wait -->
-    <link rel="prefetch" href="about.html">
-    <link rel="prefetch" href="experience.html">
-    <link rel="prefetch" href="skills.html">
-    <link rel="prefetch" href="certifications.html">
-    <link rel="prefetch" href="contact.html">
+    <!-- First badge, ready before its page opens -->
     <link rel="prefetch" href="images/certs/badge-platform-developer.png">
-    <link rel="prefetch" href="css/certifications.css?v=10">
-    <link rel="prefetch" href="js/certifications.js?v=10">
-    <link rel="prefetch" href="css/contact.css?v=10">
-    <link rel="prefetch" href="js/contact-art.js?v=10">
-    <link rel="prefetch" href="js/contact.js?v=10">
-    <link rel="prefetch" href="js/experience.js?v=10">
 
     <!-- Custom CSS Modules -->
-    <link rel="stylesheet" href="css/fonts.css?v=10">
-    <link rel="stylesheet" href="css/variables.css?v=10">
-    <link rel="stylesheet" href="css/base.css?v=10">
-    <link rel="stylesheet" href="css/components.css?v=10">
-    <link rel="stylesheet" href="css/stack.css?v=10">
-    <link rel="stylesheet" href="css/mobile.css?v=10" media="(max-width: 620px)">
+    <link rel="stylesheet" href="css/fonts.css?v=11">
+    <link rel="stylesheet" href="css/variables.css?v=11">
+    <link rel="stylesheet" href="css/base.css?v=11">
+    <link rel="stylesheet" href="css/components.css?v=11">
+    <link rel="stylesheet" href="css/stack.css?v=11">
+    <link rel="stylesheet" href="css/certifications.css?v=11">
+    <link rel="stylesheet" href="css/contact.css?v=11">
+    <link rel="stylesheet" href="css/mobile.css?v=11" media="(max-width: 620px)">
 
     <!-- Page fade, and old links such as index.html#experience, which now have their own pages -->
     <script>
         document.documentElement.classList.add("js");
-        try { // arriving from the Home tab or a swipe
+        try { // arriving from the Home tab
             const from = sessionStorage.getItem("arriving");
             if (from && from !== "tile") document.documentElement.classList.add("arriving", "from-" + from);
             sessionStorage.removeItem("arriving");
@@ -58,39 +49,23 @@
         })();
     </script>
 </head>
-<body class="home" data-page="home">
-    <script src="js/unfold.js?v=10"></script>
+<body class="home">
+    <script src="js/unfold.js?v=11"></script>
 
-    <main class="main-content hero">
-        <div class="hero-copy">
-            <h1 class="hero-name" aria-label="Manoj Kumar Selvakannan"><span aria-hidden="true">Manoj Kumar</span><span aria-hidden="true">Selvakannan</span></h1>
-            <p class="hero-role">Salesforce Admin & Developer</p>
-            <p class="hero-text">4 years of delivering end-to-end CRM solutions, from the screens people use down to the data underneath.</p>
-            <p class="hero-facts only-phone"><span><b>4+</b> years</span> <span><b>3</b> certifications</span> <span><b>50+</b> automations</span></p>
-            <div class="hero-actions">
-                <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-primary">
-                    <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
-                </a>
-                <a href="contact.html" data-page="contact" class="btn btn-secondary">Contact me</a>
-            </div>
+    <!-- The frame: the same on every page, and it stays while pages change (js/main.js) -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" data-page="home" class="brand">
+                <span class="brand-mark" aria-hidden="true">MK</span>
+                <span>Manoj Kumar</span>
+            </a>
+            <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-secondary btn-small">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+            </a>
         </div>
+    </header>
 
-        <!-- js/stack.js builds one 3D tile for each link in this list -->
-        <div class="stack">
-            <div class="stack-tiles" aria-hidden="true"></div>
-            <nav class="stack-list" aria-label="Pages">
-                <a href="about.html" data-page="about" data-note="Who I am, and what I studied">About</a>
-                <a href="experience.html" data-page="experience" data-note="Four roles since 2022">Experience</a>
-                <a href="skills.html" data-page="skills" data-note="Apex, LWC, Flow, and more">Skills</a>
-                <a href="certifications.html" data-page="certifications" data-note="Three Salesforce credentials">Certifications</a>
-                <a href="contact.html" data-page="contact" data-note="Email, phone, and LinkedIn">Contact</a>
-            </nav>
-            <p class="stack-note" aria-hidden="true"></p>
-        </div>
-    </main>
-
-    <!-- Phones only: the bar at the bottom of the screen -->
-    <nav class="page-tabs only-phone" aria-label="Pages">
+    <nav class="page-tabs" aria-label="Pages">
         <a href="index.html" data-page="home" aria-current="page"><i class="tab-home fa-solid fa-house" aria-hidden="true"></i>Home</a>
         <a href="about.html" data-page="about"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>About</a>
         <a href="experience.html" data-page="experience"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span><span class="only-wide">Experience</span><span class="only-phone">Work</span></a>
@@ -99,7 +74,41 @@
         <a href="contact.html" data-page="contact"><span class="tab-tile" aria-hidden="true"><i></i><i></i><i></i></span>Contact</a>
     </nav>
 
-    <script src="js/main.js?v=10"></script>
-    <script src="js/stack.js?v=10"></script>
+    <div class="page" data-page="home">
+        <main class="main-content hero">
+            <div class="hero-copy">
+                <h1 class="hero-name" aria-label="Manoj Kumar Selvakannan"><span aria-hidden="true">Manoj Kumar</span><span aria-hidden="true">Selvakannan</span></h1>
+                <p class="hero-role">Salesforce Admin & Developer</p>
+                <p class="hero-text">4 years of delivering end-to-end CRM solutions, from the screens people use down to the data underneath.</p>
+                <p class="hero-facts only-phone"><span><b>4+</b> years</span> <span><b>3</b> certifications</span> <span><b>50+</b> automations</span></p>
+                <div class="hero-actions">
+                    <a href="Manoj_Kumar_Resume.pdf" download="Manoj_Kumar_Resume.pdf" class="btn btn-primary">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i> Resume
+                    </a>
+                    <a href="contact.html" data-page="contact" class="btn btn-secondary">Contact me</a>
+                </div>
+            </div>
+
+            <!-- js/stack.js builds one 3D tile for each link in this list -->
+            <div class="stack">
+                <div class="stack-tiles" aria-hidden="true"></div>
+                <nav class="stack-list" aria-label="Pages">
+                    <a href="about.html" data-page="about" data-note="Who I am, and what I studied">About</a>
+                    <a href="experience.html" data-page="experience" data-note="Four roles since 2022">Experience</a>
+                    <a href="skills.html" data-page="skills" data-note="Apex, LWC, Flow, and more">Skills</a>
+                    <a href="certifications.html" data-page="certifications" data-note="Three Salesforce credentials">Certifications</a>
+                    <a href="contact.html" data-page="contact" data-note="Email, phone, and LinkedIn">Contact</a>
+                </nav>
+                <p class="stack-note" aria-hidden="true"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/stack.js?v=11"></script>
+    <script src="js/experience.js?v=11"></script>
+    <script src="js/certifications.js?v=11"></script>
+    <script src="js/contact-art.js?v=11"></script>
+    <script src="js/contact.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>
