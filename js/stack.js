@@ -84,6 +84,7 @@
 
     let nextStop = performance.now() + 3600;
     function frame(time) {
+        if (!stack.isConnected) return; // another page has opened in place
         place(time);
         if (touring && time > nextStop) {
             nextStop = time + 3000;
@@ -94,5 +95,5 @@
 
     open(1);
     requestAnimationFrame(frame);
-    window.addEventListener("resize", () => { open(current); place(performance.now()); });
+    window.addEventListener("resize", () => { if (!stack.isConnected) return; open(current); place(performance.now()); });
 })();

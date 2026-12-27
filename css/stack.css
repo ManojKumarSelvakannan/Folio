@@ -201,7 +201,7 @@
     transition: opacity 0.16s ease;
 }
 
-.lifting .tile.lifted {
+.tile.lifted {
     visibility: hidden;
 }
 

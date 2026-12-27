@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const phone = window.matchMedia("(max-width: 620px)"); // css/mobile.css: swiped cards, still badges
     const tabs = [...document.querySelectorAll(".cert-tab")];
@@ -152,4 +152,4 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         setTimeout(() => { button.textContent = "Copy"; }, 1800);
     }));
-});
+})();

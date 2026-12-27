@@ -5,7 +5,7 @@
 (function () {
     const root = document.documentElement;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const tabs = document.querySelector(".page-tabs");
+    let tabs, main;
     let leaving = false;
 
     function leave(link, from, delay) {
@@ -19,11 +19,13 @@
     function openPage(link) {
         if (leaving) return;
         const tile = document.querySelector(`.tile[data-page="${link.dataset.page}"]`);
+        if (tile?.closest("[inert]")) return; // the home page is already fading out
         if (calm.matches || !tile) {
             location.href = link.href;
             return;
         }
         leaving = true;
+        if (unfoldHere(tile, link)) return; // the page was ready: no page change needed
         const tab = tabs?.querySelector(`[data-page="${link.dataset.page}"]`);
         if (tab) select(tab, true); // phones: the bar's highlight moves along
         liftTile(tile, () => leave(link, "tile", 0));
@@ -49,12 +51,26 @@
         select(tabs.querySelector(`[data-page="${document.body.dataset.page}"]`), false);
     }
 
-    if (tabs) {
+    // Also called by js/unfold.js when a page has opened in place
+    function startPage() {
+        const opened = Boolean(tabs);
+        leaving = false;
+        tabs = document.querySelector(".page-tabs");
+        main = document.querySelector("main");
+        if (!tabs) return;
         tabs.append(slide);
         tabs.classList.add("sliding");
-        showThisPage();
-        window.addEventListener("resize", () => { if (!leaving) showThisPage(); });
+        if (opened) { // phones: the highlight slides over from Home
+            select(tabs.querySelector('[data-page="home"]'), false);
+            slide.getBoundingClientRect();
+            select(tabs.querySelector(`[data-page="${document.body.dataset.page}"]`), true);
+        } else {
+            showThisPage();
+        }
     }
+    window.startPage = startPage;
+    startPage();
+    window.addEventListener("resize", () => { if (tabs && !leaving) showThisPage(); });
 
     function openTab(tab, from = "tab") {
         if (leaving) return;
@@ -66,12 +82,11 @@
         select(tab, true);
         root.classList.remove("arriving", "from-tile", "from-tab", "from-next", "from-previous");
         root.classList.add("leaving");
-        leave(tab, from, from === "tab" ? 340 : 180);
+        leave(tab, from, from === "tab" ? 220 : 180);
     }
 
     // ---------- Phones: swipe ----------
     const phone = window.matchMedia("(max-width: 620px)"); // same width as css/mobile.css
-    const main = document.querySelector("main");
     let swipe = null;
 
     // The page a swipe leads to: finger to the left opens the next one, to the right the one before
@@ -137,12 +152,10 @@
         openTab(tab, dx < 0 ? "next" : "previous");
     }
 
-    if (tabs) {
-        document.addEventListener("touchstart", swipeStart, { passive: true });
-        document.addEventListener("touchmove", swipeMove, { passive: true });
-        document.addEventListener("touchend", swipeEnd);
-        document.addEventListener("touchcancel", swipeEnd);
-    }
+    document.addEventListener("touchstart", swipeStart, { passive: true });
+    document.addEventListener("touchmove", swipeMove, { passive: true });
+    document.addEventListener("touchend", swipeEnd);
+    document.addEventListener("touchcancel", swipeEnd);
 
     // ---------- Clicks ----------
     document.addEventListener("click", e => {
